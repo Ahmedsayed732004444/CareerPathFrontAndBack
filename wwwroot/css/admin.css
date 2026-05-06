@@ -1,0 +1,101 @@
+/* ── Admin Dashboard Styles ──────────────────────────── */
+.cp-admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--cp-space-6);
+    margin-bottom: var(--cp-space-12);
+}
+
+.cp-admin-card {
+    composes: cp-card;
+    padding: var(--cp-space-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cp-admin-stat-label {
+    composes: font-label-md;
+    color: var(--cp-muted);
+    margin-bottom: 4px;
+}
+
+.cp-admin-stat-value {
+    composes: font-headline-lg;
+    font-size: 2rem;
+    color: var(--cp-ink);
+    margin: 0;
+}
+
+.cp-admin-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: var(--cp-surface-2);
+    color: var(--cp-primary);
+}
+
+/* Tabs */
+.cp-admin-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: var(--cp-space-8);
+    background: var(--cp-surface-2);
+    padding: 6px;
+    border-radius: 99px;
+    width: fit-content;
+    border: 1px solid var(--cp-border);
+}
+
+.cp-admin-tab {
+    padding: 8px 24px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: transparent;
+    color: var(--cp-muted);
+}
+
+.cp-admin-tab.is-active {
+    background: var(--cp-primary);
+    color: var(--cp-inverse);
+    box-shadow: var(--cp-shadow-md);
+}
+
+.cp-admin-section {
+    display: none;
+    animation: cp-fade-up 0.3s ease forwards;
+}
+
+.cp-admin-section.is-visible {
+    display: block;
+}
+
+/* Modals */
+.cp-admin-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--cp-overlay-bg);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.cp-admin-modal {
+    composes: cp-card;
+    padding: var(--cp-space-8);
+    width: 100%;
+    max-width: 500px;
+    animation: cp-scale-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

@@ -1,0 +1,64 @@
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "_Layout";
+}
+
+<div class="max-w-3xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12">
+<button class="flex items-center gap-2 text-primary font-label-caps text-label-caps mb-6 hover:gap-3 transition-all group" onclick="window.closeAjaxModal ? window.closeAjaxModal() : history.back()">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Back to Profile
+                    </button>
+<div class="relative">
+<span class="absolute -left-16 top-0 font-decorative-number text-decorative-number text-surface-container-high opacity-50 select-none">01</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Edit Professional Summary</h1>
+<p class="text-on-surface-variant font-body-lg text-body-lg">
+                            Craft a compelling narrative of your professional journey. This is your chance to showcase your unique value proposition to recruiters and mentors.
+                        </p>
+</div>
+</div>
+<!-- Edit Form Container -->
+<form asp-action="EditSummary" asp-controller="Account" class="space-y-8" method="post">
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="bg-surface p-8 rounded-xl card-accent-border shadow-sm border border-outline-variant relative overflow-hidden group hover:shadow-lg transition-shadow duration-300">
+<!-- Decorative Background Shape -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-end mb-4">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="summaryTA">Your Summary</label>
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium bg-secondary/10 text-secondary px-2 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">auto_awesome</span>
+                                        AI Optimized
+                                    </span>
+</div>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface border border-outline-variant rounded-lg p-6 font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none shadow-inner" id="summaryTA" name="Summary" oninput="updateCount(this)" placeholder="Write a brief professional summary focusing on your achievements, goals, and key skills..." rows="12"></textarea>
+<div class="absolute bottom-4 right-4 flex items-center gap-2 px-3 py-1 bg-surface-container-low/80 backdrop-blur-sm rounded-full border border-outline-variant">
+<span class="font-label-caps text-xs text-on-surface" id="charCount">0</span>
+<span class="text-xs text-on-surface-variant font-medium">/ 2000 characters</span>
+</div>
+</div>
+<div class="mt-6 flex flex-col md:flex-row gap-4 p-4 bg-surface-container-low rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<div class="text-xs text-on-surface-variant font-body-md leading-relaxed">
+<strong class="text-on-surface">Pro Tip:</strong> Focus on quantifiable impact. Instead of "Experienced in Project Management", try "Led a cross-functional team of 15 to deliver a $2M infrastructure project 2 weeks ahead of schedule."
+                                </div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row items-center gap-4 justify-end pt-4">
+<button class="w-full sm:w-auto px-8 py-3 border border-primary text-primary hover:bg-primary-fixed/10 font-label-caps text-label-caps rounded-lg transition-colors active:scale-95" onclick="window.closeAjaxModal ? window.closeAjaxModal() : history.back()" type="button">
+                            Cancel Changes
+                        </button>
+<button class="w-full sm:w-auto px-10 py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded-lg shadow-md hover:bg-primary-container transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
+                            Save Summary
+                            <span class="material-symbols-outlined text-sm">check_circle</span>
+</button>
+</div>
+</form>
+</div>

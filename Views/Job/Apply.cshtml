@@ -1,0 +1,262 @@
+@{
+    ViewData["Title"] = "Apply for Job";
+    var job = ViewBag.Job as CareerPathFinal.Contracts.Job.JobResponse;
+}
+
+<main class="cp-page">
+    <!-- Decorative Background -->
+    <div class="fixed -top-[10%] -right-[5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+    <div class="fixed top-1/2 -left-[10%] w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-24">
+
+        <!-- Job Summary Sidebar -->
+        <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-8">
+            <div class="cp-card cp-glass p-8 border-l-4 border-primary shadow-xl shadow-primary/5">
+                <div class="mb-8">
+                    <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-3">
+                        <span class="w-6 h-[2px] bg-primary"></span>
+                        Opportunity
+                    </div>
+                    <h1 class="font-headline-lg text-3xl text-on-surface tracking-tight leading-tight">@(job?.JobTitle ?? "Job Position")</h1>
+                    <div class="flex items-center gap-2 text-on-surface-variant mt-3 font-medium">
+                        <span class="material-symbols-outlined text-lg">location_on</span>
+                        @(job?.Location ?? "Remote")
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    @if (job?.SalaryMin.HasValue == true)
+                    {
+                        <div class="flex items-center gap-3 text-on-surface-variant bg-surface-container/30 p-3 rounded-xl border border-outline-variant/20">
+                            <span class="material-symbols-outlined text-primary text-xl">payments</span>
+                            <span class="font-bold text-sm">$@job.SalaryMin?.ToString("N0") – $@job.SalaryMax?.ToString("N0")</span>
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(job?.JobType))
+                    {
+                        <div class="flex items-center gap-3 text-on-surface-variant bg-surface-container/30 p-3 rounded-xl border border-outline-variant/20">
+                            <span class="material-symbols-outlined text-primary text-xl">schedule</span>
+                            <span class="font-bold text-sm">@job.JobType</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="my-10">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-outline mb-5">Key Requirements</h3>
+                    <ul class="space-y-4">
+                        @if (job?.JobRequirements?.Any() == true)
+                        {
+                            foreach (var req in job.JobRequirements)
+                            {
+                                <li class="flex items-start gap-3 text-sm text-on-surface-variant leading-relaxed">
+                                    <span class="material-symbols-outlined text-secondary text-base mt-0.5">check_circle</span>
+                                    <span>@req</span>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="flex items-start gap-3 text-sm text-outline italic">
+                                <span class="material-symbols-outlined text-base mt-0.5">info</span>
+                                <span>No specific requirements listed.</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <div class="pt-8 border-t border-outline-variant/20">
+                    <a href="javascript:void(0)" onclick="if(document.referrer && document.referrer.includes(window.location.hostname)){history.back();}else{window.location.href='/Job/Details/@job?.Id';}" class="cp-btn cp-btn-secondary !w-full !py-3 flex items-center justify-center gap-2 group">
+                        <span class="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                        Back to Overview
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Application Form Column -->
+        <div class="lg:col-span-8">
+            <form asp-action="Apply" asp-route-id="@job?.Id" asp-controller="Job" class="space-y-12" enctype="multipart/form-data" id="applicationForm" method="post">
+                @Html.AntiForgeryToken()
+                
+                <!-- Progress Journey -->
+                <div class="relative flex justify-between items-center mb-16 px-12 hidden md:flex">
+                    <div class="absolute top-1/2 left-0 w-full h-px bg-outline-variant/30 -z-10"></div>
+                    <div class="flex flex-col items-center gap-3 bg-background px-4">
+                        <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold shadow-lg shadow-primary/20 ring-4 ring-background">1</div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-primary">Identity</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3 bg-background px-4">
+                        <div class="w-12 h-12 rounded-full bg-surface-container border-2 border-outline-variant text-outline flex items-center justify-center font-bold ring-4 ring-background">2</div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-outline">Portfolio</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3 bg-background px-4">
+                        <div class="w-12 h-12 rounded-full bg-surface-container border-2 border-outline-variant text-outline flex items-center justify-center font-bold ring-4 ring-background">3</div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-outline">Ready</span>
+                    </div>
+                </div>
+
+                <!-- Step 01: Personal Information -->
+                <section class="cp-card cp-glass p-10 md:p-14 border-l-4 border-primary">
+                    <div class="flex items-center gap-6 mb-12">
+                        <div class="font-headline-lg text-7xl text-primary/10 select-none">01</div>
+                        <div>
+                            <h2 class="font-headline-lg text-3xl text-on-surface tracking-tight">Identity Details</h2>
+                            <p class="text-on-surface-variant text-sm mt-1 font-medium italic opacity-70">Tell us who you are.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-3">
+                            <label class="text-xs font-bold uppercase tracking-widest text-outline ml-1">Full Name</label>
+                            <input class="cp-input !bg-surface-container/30 opacity-60 cursor-not-allowed" value="@User.Identity?.Name" disabled type="text"/>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="text-xs font-bold uppercase tracking-widest text-outline ml-1">Phone Number <span class="text-error">*</span></label>
+                            <input class="cp-input" id="phoneInput" name="Phone" placeholder="+1 (555) 000-0000" type="tel"/>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 02: Portfolio & Experience -->
+                <section class="cp-card cp-glass p-10 md:p-14 border-l-4 border-secondary shadow-xl shadow-secondary/5">
+                    <div class="flex items-center gap-6 mb-12">
+                        <div class="font-headline-lg text-7xl text-secondary/10 select-none">02</div>
+                        <div>
+                            <h2 class="font-headline-lg text-3xl text-on-surface tracking-tight">Portfolio & Fit</h2>
+                            <p class="text-on-surface-variant text-sm mt-1 font-medium italic opacity-70">Showcase your best work.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 mb-10">
+                        <label class="text-xs font-bold uppercase tracking-widest text-outline ml-1 block mb-3">Upload CV / Resume <span class="text-error">*</span></label>
+                        <div class="group relative border-2 border-dashed border-outline-variant/40 rounded-3xl p-16 text-center hover:border-secondary hover:bg-secondary/5 transition-all cursor-pointer bg-surface-container/20" id="dropZone">
+                            <input accept=".pdf,.doc,.docx" class="hidden" id="cvUpload" name="CV" onchange="handleCvFile(this.files)" type="file"/>
+                            <div class="space-y-6" onclick="document.getElementById('cvUpload').click()" id="uploadUI">
+                                <div class="w-20 h-20 bg-secondary/10 rounded-full flex items-center justify-center mx-auto group-hover:scale-110 transition-transform duration-500">
+                                    <span class="material-symbols-outlined text-secondary text-4xl">cloud_upload</span>
+                                </div>
+                                <div>
+                                    <p class="font-headline-md text-xl text-on-surface group-hover:text-secondary transition-colors">Drag and drop your file here</p>
+                                    <p class="text-sm text-on-surface-variant font-medium mt-2">Maximum file size 10MB. PDF or DOCX preferred.</p>
+                                </div>
+                                <div class="inline-flex items-center gap-2 px-6 py-2 bg-secondary/10 text-secondary rounded-full text-xs font-bold uppercase tracking-widest">
+                                    Browse Files
+                                </div>
+                            </div>
+                            <div class="hidden flex-col items-center justify-center bg-secondary-container/50 text-on-secondary-container p-10 rounded-3xl animate-in zoom-in-95 duration-300" id="fileInfo">
+                                <span class="material-symbols-outlined text-5xl mb-4 text-secondary">description</span>
+                                <span id="fileName" class="font-bold text-xl mb-4">resume.pdf</span>
+                                <button type="button" class="cp-btn !py-2 !px-6 !text-xs !bg-error/10 !text-error hover:!bg-error/20 !rounded-full font-bold uppercase tracking-widest" onclick="event.stopPropagation(); resetFileUpload()">Remove File</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="text-xs font-bold uppercase tracking-widest text-outline ml-1">Why are you a good fit? (Cover Note)</label>
+                        <textarea class="cp-input !min-h-[160px] !py-4" name="Notes" placeholder="Share your vision and how your experience aligns with this specific mission..." rows="5"></textarea>
+                    </div>
+                </section>
+
+                <!-- Final Action Area -->
+                <div class="flex flex-col lg:flex-row gap-8 items-center justify-between pt-6">
+                    <label class="flex items-start gap-4 cursor-pointer group max-w-lg">
+                        <div class="relative flex items-center mt-1">
+                            <input class="peer h-6 w-6 rounded-lg border-2 border-outline-variant text-primary focus:ring-primary/20 transition-all cursor-pointer bg-surface" id="consent" required type="checkbox"/>
+                            <span class="material-symbols-outlined absolute opacity-0 peer-checked:opacity-100 text-white text-base left-1 pointer-events-none transition-opacity">check</span>
+                        </div>
+                        <span class="text-sm text-on-surface-variant font-medium leading-relaxed group-hover:text-on-surface transition-colors">
+                            I acknowledge that I have reviewed the <a class="text-primary font-bold hover:underline" href="#">Global Privacy Standards</a> and agree to the <a class="text-primary font-bold hover:underline" href="#">Recruitment Terms of Service</a>.
+                        </span>
+                    </label>
+                    <button class="cp-btn cp-btn-primary !px-16 !py-5 !rounded-2xl shadow-2xl shadow-primary/30 flex items-center justify-center gap-3 min-w-[280px] group/submit" id="submitBtn" type="submit">
+                        <span id="btnText">Launch Application</span>
+                        <div class="hidden animate-spin h-5 w-5 border-2 border-white/30 border-t-white rounded-full" id="spinner"></div>
+                        <span class="material-symbols-outlined group-hover/submit:translate-x-2 transition-transform duration-500" id="sendIcon">rocket_launch</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const uploadUI = document.getElementById('uploadUI');
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-secondary', 'bg-secondary-fixed/10');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-secondary', 'bg-secondary-fixed/10');
+            }, false);
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            document.getElementById('cvUpload').files = dt.files;
+            handleCvFile(dt.files);
+        });
+
+        function handleCvFile(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('File is too large. Max size is 10MB.');
+                    return;
+                }
+                fileName.textContent = file.name;
+                fileInfo.classList.remove('hidden');
+                fileInfo.classList.add('flex');
+                uploadUI.classList.add('hidden');
+            }
+        }
+
+        function resetFileUpload() {
+            document.getElementById('cvUpload').value = '';
+            fileInfo.classList.add('hidden');
+            fileInfo.classList.remove('flex');
+            uploadUI.classList.remove('hidden');
+        }
+
+        const form = document.getElementById('applicationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const spinner = document.getElementById('spinner');
+        const sendIcon = document.getElementById('sendIcon');
+
+        form.addEventListener('submit', (e) => {
+            const phone = document.getElementById('phoneInput').value;
+            const cv = document.getElementById('cvUpload').files;
+
+            if (phone.length < 5) {
+                alert('Please enter a valid phone number.');
+                e.preventDefault();
+                return;
+            }
+
+            if (cv.length === 0) {
+                alert('Please upload your CV.');
+                e.preventDefault();
+                return;
+            }
+
+            if (!document.getElementById('consent').checked) {
+                alert('You must agree to the privacy policy.');
+                e.preventDefault();
+                return;
+            }
+
+            submitBtn.disabled = true;
+            btnText.textContent = 'Processing...';
+            spinner.classList.remove('hidden');
+            sendIcon.classList.add('hidden');
+        });
+    </script>
+}

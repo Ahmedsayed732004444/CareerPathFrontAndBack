@@ -1,0 +1,320 @@
+/* ================================================================
+   layout.css — Navbar, Footer, Page Wrapper
+   Uses only --cp-* variables from design-system.css
+   ================================================================ */
+
+/* ── Core Layout ─────────────────────────────────────────────── */
+.cp-main {
+    padding-top: var(--cp-space-4);
+    min-height: calc(100vh - 64px - 52px);
+}
+
+.cp-footer {
+    width: 100%;
+    padding: var(--cp-space-6) var(--cp-space-8);
+    border-top: 1px solid var(--cp-border);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--cp-muted);
+    background: var(--cp-surface);
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--cp-theme-transition);
+}
+
+/* ── Visibility Utilities ────────────────────────────────────── */
+.cp-desktop-only {
+    display: flex !important;
+}
+
+.cp-mobile-only {
+    display: none !important;
+}
+
+@media (max-width: 992px) {
+    .cp-desktop-only {
+        display: none !important;
+    }
+
+    .cp-mobile-only {
+        display: flex !important;
+    }
+}
+
+/* ── Navbar ──────────────────────────────────────────────────── */
+.cp-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    background: var(--cp-nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--cp-border);
+    transition: background-color var(--cp-theme-transition), border-color var(--cp-theme-transition), box-shadow var(--cp-theme-transition);
+}
+
+    /* Scrolled state — add via JS: document.querySelector('.cp-navbar').classList.toggle('is-scrolled', window.scrollY > 8) */
+    .cp-navbar.is-scrolled {
+        box-shadow: var(--cp-shadow-sm);
+        border-bottom-color: var(--cp-border-2);
+    }
+
+.cp-navbar__container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--cp-space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--cp-space-4);
+}
+
+/* Brand */
+.cp-navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-2);
+    font-family: var(--cp-font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--cp-ink);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity var(--cp-transition);
+}
+
+    .cp-navbar__brand:hover {
+        opacity: 0.85;
+    }
+
+.cp-navbar__brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cp-primary);
+    flex-shrink: 0;
+}
+
+/* Center nav links */
+.cp-navbar__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-6);
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.cp-navbar__links {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .cp-navbar__links a {
+        display: block;
+        padding: var(--cp-space-2) var(--cp-space-3);
+        border-radius: var(--cp-radius);
+        color: var(--cp-muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background var(--cp-transition), color var(--cp-transition);
+        position: relative;
+    }
+
+        .cp-navbar__links a:hover {
+            background: var(--cp-surface-3);
+            color: var(--cp-ink);
+        }
+
+        .cp-navbar__links a.active {
+            background: var(--cp-primary-muted);
+            color: var(--cp-primary);
+            font-weight: 600;
+        }
+
+/* Right-side actions */
+.cp-navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-2);
+}
+
+/* Alt link (profile / login) */
+.cp-navbar__link-alt {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cp-space-1);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cp-muted);
+    padding: var(--cp-space-2) var(--cp-space-3);
+    border-radius: var(--cp-radius);
+    transition: background var(--cp-transition), color var(--cp-transition);
+}
+
+    .cp-navbar__link-alt:hover {
+        background: var(--cp-surface-3);
+        color: var(--cp-ink);
+    }
+
+/* Theme toggle */
+.cp-navbar__theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--cp-radius);
+    border: 1px solid var(--cp-border-2);
+    background: var(--cp-surface);
+    color: var(--cp-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--cp-transition), color var(--cp-transition), border-color var(--cp-transition);
+}
+
+    .cp-navbar__theme-btn:hover {
+        background: var(--cp-surface-3);
+        color: var(--cp-ink);
+        border-color: var(--cp-border-2);
+    }
+
+/* Hamburger */
+.cp-navbar__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: 1px solid var(--cp-border-2);
+    border-radius: var(--cp-radius);
+    cursor: pointer;
+    padding: 0 7px;
+    transition: background var(--cp-transition), border-color var(--cp-transition);
+}
+
+    .cp-navbar__toggle:hover {
+        background: var(--cp-surface-3);
+    }
+
+    .cp-navbar__toggle span {
+        display: block;
+        width: 100%;
+        height: 1.5px;
+        background: var(--cp-ink);
+        border-radius: 2px;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+        transform-origin: center;
+    }
+
+    /* Animated X state */
+    .cp-navbar__toggle.is-open span:nth-child(1) {
+        transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .cp-navbar__toggle.is-open span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    .cp-navbar__toggle.is-open span:nth-child(3) {
+        transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .cp-navbar {
+        height: 56px;
+        position: sticky;
+    }
+
+    .cp-navbar__container {
+        padding: 0 var(--cp-space-4);
+    }
+
+    .cp-navbar__toggle {
+        display: flex;
+    }
+
+    .cp-navbar__menu {
+        display: none;
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--cp-space-2);
+        padding: var(--cp-space-4) var(--cp-space-4) var(--cp-space-5);
+        background: var(--cp-surface);
+        border-bottom: 1px solid var(--cp-border);
+        box-shadow: var(--cp-shadow-md);
+        /* Animate slide-down */
+        transform: translateY(-8px);
+        opacity: 0;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+        .cp-navbar__menu.is-open {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+    .cp-navbar__links {
+        flex-direction: column;
+        width: 100%;
+        gap: var(--cp-space-1);
+    }
+
+        .cp-navbar__links a {
+            padding: var(--cp-space-3) var(--cp-space-3);
+            width: 100%;
+            font-size: 0.9rem;
+            border-radius: var(--cp-radius);
+        }
+
+    .cp-navbar__actions {
+        width: 100%;
+        padding-top: var(--cp-space-3);
+        border-top: 1px solid var(--cp-border);
+        gap: var(--cp-space-2);
+    }
+
+    .cp-main {
+        padding-top: var(--cp-space-2);
+    }
+
+    .cp-page {
+        padding: var(--cp-space-4) var(--cp-space-3);
+    }
+}
+
+@media (max-width: 480px) {
+    .cp-navbar__container {
+        padding: 0 var(--cp-space-3);
+    }
+
+    .cp-navbar__brand {
+        font-size: 1rem;
+    }
+
+    /* Hide text in action buttons, keep icons only */
+    .cp-navbar__link-alt span:not(.material-symbols-outlined) {
+        display: none;
+    }
+}

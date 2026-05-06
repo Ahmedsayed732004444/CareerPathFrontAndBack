@@ -1,0 +1,70 @@
+@model IEnumerable<UserResponse>
+
+<div class="cp-admin-table-card">
+    <div class="p-6 border-b border-border flex justify-between items-center bg-surface-2">
+        <div class="relative w-72">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-muted text-[20px]">search</span>
+            <input class="w-full bg-surface border border-border rounded-full pl-11 pr-4 py-2 text-sm focus:border-primary outline-none" 
+                   placeholder="Search users..." 
+                   oninput="filterAdminTable(this.value, 'users-table')" />
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse" id="users-table">
+            <thead>
+                <tr class="bg-surface-2 text-muted font-label-sm text-[12px] uppercase tracking-wider border-b border-border">
+                    <th class="px-6 py-4 font-bold">Candidate / Name</th>
+                    <th class="px-6 py-4 font-bold">Roles</th>
+                    <th class="px-6 py-4 font-bold">Account Status</th>
+                    <th class="px-6 py-4 font-bold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+                @foreach (var u in Model) {
+                    <tr class="hover:bg-surface-2 transition-colors group cursor-pointer" onclick="window.location.href='/User/Details/@u.Id'">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-primary-fixed/30 flex items-center justify-center font-bold text-primary">
+                                    @((u.FirstName?.Length > 0 ? u.FirstName[0].ToString() : "") + (u.LastName?.Length > 0 ? u.LastName[0].ToString() : ""))
+                                </div>
+                                <div>
+                                    <div class="font-bold text-ink">@u.FirstName @u.LastName</div>
+                                    <div class="text-[13px] text-muted">@u.Email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex flex-wrap gap-1">
+                                @foreach (var r in u.Roles ?? Enumerable.Empty<string>()) { 
+                                    <span class="px-2 py-0.5 bg-primary-muted text-primary rounded-full text-[11px] font-bold border border-primary/10">@r</span> 
+                                }
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full @(u.IsDisabled ? "bg-error" : "bg-secondary")"></span>
+                                <span class="text-sm font-medium @(u.IsDisabled ? "text-error" : "text-secondary")">@(u.IsDisabled ? "Disabled" : "Active")</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex justify-end gap-2" onclick="event.stopPropagation()">
+                                <form asp-controller="User" asp-action="ToggleStatus" asp-route-id="@u.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Toggle Status">
+                                        <span class="material-symbols-outlined text-[20px]">@(u.IsDisabled ? "check_circle" : "block")</span>
+                                    </button>
+                                </form>
+                                <form asp-controller="User" asp-action="Unlock" asp-route-id="@u.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Unlock">
+                                        <span class="material-symbols-outlined text-[20px]">lock_open</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

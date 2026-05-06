@@ -1,0 +1,7 @@
+<script>
+(function(){
+    var k='cp-theme',st=localStorage.getItem(k),m=window.matchMedia('(prefers-color-scheme:dark)');
+    var dark=(st==='dark')||(st!=='light'&&m.matches);
+    document.documentElement.classList.toggle('dark',dark);
+})();
+</script>

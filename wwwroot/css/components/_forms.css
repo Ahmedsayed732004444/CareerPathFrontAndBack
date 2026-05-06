@@ -1,0 +1,176 @@
+/* ================================================================
+   FORMS COMPONENTS
+   ================================================================ */
+
+/* Group wrapper */
+.cp-form-group {
+    margin-bottom: var(--cp-space-5);
+}
+
+/* Label */
+.cp-form-label,
+.cp-label {
+    display: block;
+    font-family: var(--cp-font-tight);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cp-muted);
+    margin-bottom: var(--cp-space-2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Input / Select / Textarea */
+.cp-form-control,
+.cp-input,
+.cp-form-select,
+.cp-select,
+.cp-textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    background: var(--cp-surface);
+    border: 1px solid var(--cp-border-2);
+    border-radius: var(--cp-radius);
+    color: var(--cp-ink);
+    font-size: 0.9375rem;
+    font-family: var(--cp-font-sans);
+    line-height: var(--cp-line-height-normal);
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cp-form-control:focus,
+.cp-input:focus,
+.cp-form-select:focus,
+.cp-select:focus,
+.cp-textarea:focus {
+    border-color: var(--cp-primary);
+    box-shadow: 0 0 0 3px var(--cp-primary-muted);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.cp-form-control::placeholder,
+.cp-input::placeholder,
+.cp-textarea::placeholder {
+    color: var(--cp-muted-2);
+}
+
+.cp-form-control.is-invalid,
+.cp-input.is-invalid,
+.cp-form-select.is-invalid,
+.cp-select.is-invalid,
+.cp-textarea.is-invalid {
+    border-color: var(--cp-danger);
+    box-shadow: 0 0 0 3px var(--cp-danger-muted);
+}
+
+/* Dark mode inputs */
+html.dark .cp-form-control,
+html.dark .cp-input,
+html.dark .cp-form-select,
+html.dark .cp-select,
+html.dark .cp-textarea {
+    background: var(--cp-surface-2);
+    border-color: var(--cp-border-2);
+    color: var(--cp-ink);
+}
+
+html.dark .cp-form-control:focus,
+html.dark .cp-input:focus,
+html.dark .cp-form-select:focus,
+html.dark .cp-select:focus,
+html.dark .cp-textarea:focus {
+    border-color: var(--cp-primary);
+    box-shadow: 0 0 0 3px var(--cp-primary-muted);
+}
+
+/* Textarea */
+.cp-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Select */
+.cp-form-select,
+.cp-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2364748b'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+/* Password field modifier */
+.cp-input--has-icon-right {
+    padding-right: 3rem;
+}
+
+/* Password wrapper */
+.cp-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.cp-input-wrap .cp-input {
+    flex: 1;
+}
+
+/* Eye toggle button */
+.cp-input-icon-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--cp-radius-sm);
+    color: var(--cp-muted);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.cp-input-icon-btn:hover {
+    color: var(--cp-primary);
+    background: var(--cp-primary-muted);
+}
+
+.cp-input-icon-btn .material-symbols-outlined {
+    font-size: 20px;
+    line-height: 1;
+    display: block;
+}
+
+/* Error message */
+.cp-form-error {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-1);
+    color: var(--cp-danger);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    margin-top: var(--cp-space-2);
+    line-height: 1.4;
+}
+
+/* Hint */
+.cp-form-hint {
+    color: var(--cp-muted-2);
+    font-size: 0.8125rem;
+    margin-top: var(--cp-space-1);
+    line-height: 1.4;
+}

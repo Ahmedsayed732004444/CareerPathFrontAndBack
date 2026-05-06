@@ -1,0 +1,100 @@
+@model CareerPathFinal.Contracts.JobApplication.JobApplicationRespons
+@{
+    // Design matching Job/Index.cshtml card style
+    string statusBadgeClass = "bg-surface-container-low border-outline-variant/30 text-on-surface";
+    string statusDotClass = "bg-outline";
+    string statusIcon = "schedule";
+
+    switch (Model.Status)
+    {
+        case CareerPathFinal.Entities.ApplicationStatus.Accepted:
+        case CareerPathFinal.Entities.ApplicationStatus.Offered:
+            statusBadgeClass = "bg-secondary/10 border-secondary/20 text-secondary";
+            statusDotClass = "bg-secondary";
+            statusIcon = "verified";
+            break;
+        case CareerPathFinal.Entities.ApplicationStatus.Rejected:
+            statusBadgeClass = "bg-error/10 border-error/20 text-error";
+            statusDotClass = "bg-error";
+            statusIcon = "cancel";
+            break;
+        case CareerPathFinal.Entities.ApplicationStatus.Interviewed:
+            statusBadgeClass = "bg-primary/10 border-primary/20 text-primary";
+            statusDotClass = "bg-primary";
+            statusIcon = "forum";
+            break;
+        case CareerPathFinal.Entities.ApplicationStatus.Applied:
+            statusBadgeClass = "bg-surface-container border-outline-variant/30 text-on-surface-variant";
+            statusDotClass = "bg-primary animate-pulse";
+            statusIcon = "send";
+            break;
+    }
+
+    // Time since applied
+    var timeSpan = DateTime.Now - Model.ApplicationDate;
+    string timeAgo = timeSpan.Days > 0 ? $"{timeSpan.Days} days ago" : "Today";
+    if (timeSpan.Days > 30) {
+        int months = timeSpan.Days / 30;
+        timeAgo = $"{months} month{(months > 1 ? "s" : "")} ago";
+    } else if (timeSpan.Days >= 7) {
+        int weeks = timeSpan.Days / 7;
+        timeAgo = $"{weeks} week{(weeks > 1 ? "s" : "")} ago";
+    }
+
+    string companyInitial = !string.IsNullOrEmpty(Model.CompanyName) ? Model.CompanyName.Substring(0, 1).ToUpper() : "C";
+}
+
+<article class="app-card cp-card cp-glass !p-6 flex flex-col items-start gap-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group border-b-4 border-b-transparent hover:border-b-primary" 
+         data-title="@Model.JobTitle.ToLower()" 
+         data-company="@Model.CompanyName.ToLower()" 
+         data-status="@Model.Status">
+    
+    <!-- Decorative Glow -->
+    <div class="absolute -right-10 -top-10 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors duration-500"></div>
+
+    <!-- Stretched link for whole card -->
+    <a asp-action="Details" asp-route-id="@Model.Id" class="absolute inset-0 z-0"></a>
+
+    <!-- Hover Actions (Delete) -->
+    <div class="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 translate-x-2 group-hover:translate-x-0">
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Are you sure you want to withdraw this application?');">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="w-10 h-10 rounded-xl bg-surface-container/80 backdrop-blur-sm flex items-center justify-center text-on-surface-variant hover:text-error hover:bg-error/10 border border-outline-variant/20 hover:border-error/30 transition-all shadow-sm" title="Withdraw Application">
+                <span class="material-symbols-outlined text-[20px]">delete</span>
+            </button>
+        </form>
+    </div>
+
+    <div class="flex items-start gap-5 w-full relative z-10 pointer-events-none">
+        <!-- Company Logo Placeholder -->
+        <div class="w-16 h-16 min-w-[64px] min-h-[64px] flex-shrink-0 rounded-[1.25rem] overflow-hidden bg-surface-container flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform duration-500 border border-outline-variant/20">
+            <span class="font-headline-md text-2xl text-primary font-black">@companyInitial</span>
+        </div>
+
+        <div class="flex-grow flex flex-col gap-1.5 pt-1">
+            <div class="flex items-center justify-between mb-1">
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-lg border @statusBadgeClass">
+                    <span class="material-symbols-outlined text-[14px]">@statusIcon</span>
+                    @Model.Status
+                </span>
+            </div>
+            <h3 class="font-headline-md text-xl text-on-surface tracking-tight leading-tight group-hover:text-primary transition-colors">@Model.JobTitle</h3>
+            <p class="font-bold text-sm text-on-surface-variant flex items-center gap-1.5 opacity-80">
+                <span class="material-symbols-outlined text-[16px]">corporate_fare</span>
+                @Model.CompanyName
+            </p>
+        </div>
+    </div>
+
+    <!-- Bottom Meta -->
+    <div class="mt-auto pt-6 border-t border-outline-variant/20 flex items-center justify-between w-full relative z-10 pointer-events-none">
+        <div class="flex items-center gap-2 text-[11px] font-bold text-outline uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[16px]">history</span>
+            Applied @timeAgo
+        </div>
+        
+        <div class="cp-btn cp-btn-secondary !py-2 !px-4 !rounded-xl !text-xs group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-all duration-300">
+            View Details
+        </div>
+    </div>
+</article>

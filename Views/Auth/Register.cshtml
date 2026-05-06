@@ -1,0 +1,144 @@
+@model CareerPathFinal.Contracts.Authentication.RegisterRequest
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "_AuthLayout";
+    ViewData["AuthVisualTitle"] = "Master your professional trajectory.";
+    ViewData["AuthVisualDesc"] = "Join a network of high-achievers using AI-driven insights to navigate their next career move with precision.";
+}
+
+@section Head {
+    @* Using global Tailwind config from _Layout *@
+}
+
+@if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+{
+    <div class="w-full max-w-[420px] mb-6">
+        <div class="cp-alert cp-alert-error">
+            <span class="material-symbols-outlined mr-3">error</span>
+            <div>
+                @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@err.ErrorMessage</div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<div class="w-full max-w-[420px]">
+    <div class="text-center mb-8">
+        <h2 class="font-headline-lg text-on-background">Create your account</h2>
+        <p class="font-body-md text-on-surface-variant mt-1">Join thousands of professionals</p>
+    </div>
+
+    <form asp-action="Register" asp-controller="Auth" method="post" id="registerForm" novalidate>
+        @Html.AntiForgeryToken()
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="cp-form-group mb-0">
+                <label class="cp-label" for="regFirst">First Name</label>
+                <input asp-for="FirstName" id="regFirst" class="cp-input" placeholder="Jane" />
+                <span asp-validation-for="FirstName" class="cp-form-error"></span>
+            </div>
+            <div class="cp-form-group mb-0">
+                <label class="cp-label" for="regLast">Last Name</label>
+                <input asp-for="LastName" id="regLast" class="cp-input" placeholder="Doe" />
+                <span asp-validation-for="LastName" class="cp-form-error"></span>
+            </div>
+        </div>
+
+        <div class="cp-form-group">
+            <label class="cp-label" for="regEmail">Email Address</label>
+            <input asp-for="Email" id="regEmail" class="cp-input" placeholder="jane@example.com" autocomplete="email" />
+            <span asp-validation-for="Email" class="cp-form-error"></span>
+        </div>
+
+        <div class="cp-form-group">
+            <label class="cp-label" for="regPassword">Password</label>
+            <div class="relative">
+                <input asp-for="Password" id="regPassword" type="password" class="cp-input pr-12" placeholder="Min 8 characters" autocomplete="new-password" oninput="calcStrength(this.value)" />
+                <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePw('regPassword', this)">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="cp-form-error"></span>
+
+            <div class="mt-3">
+                <div class="grid grid-cols-4 gap-2" id="strengthBar">
+                    <div class="h-1 rounded-full bg-outline-variant transition-colors" id="seg1"></div>
+                    <div class="h-1 rounded-full bg-outline-variant transition-colors" id="seg2"></div>
+                    <div class="h-1 rounded-full bg-outline-variant transition-colors" id="seg3"></div>
+                    <div class="h-1 rounded-full bg-outline-variant transition-colors" id="seg4"></div>
+                </div>
+                <span class="font-label-sm text-outline mt-2 block" id="pwHint">Use 8+ chars with numbers & symbols</span>
+            </div>
+        </div>
+
+        <button type="submit" class="cp-btn cp-btn-primary w-full mt-6">
+            Create Account
+        </button>
+    </form>
+
+    <p class="text-center mt-10 font-body-sm text-on-surface-variant">
+        Already have an account?
+        <a asp-action="Login" asp-controller="Auth" class="text-primary font-bold hover:underline">Sign in</a>
+    </p>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        function togglePw(id, btn) {
+            const inp = document.getElementById(id);
+            if (!inp) return;
+            const isPw = inp.type === 'password';
+            inp.type = isPw ? 'text' : 'password';
+            btn.querySelector('span').textContent = isPw ? 'visibility_off' : 'visibility';
+        }
+
+        function calcStrength(val) {
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (val.length >= 12) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^a-zA-Z0-9]/.test(val)) score++;
+            
+            const seg1 = document.getElementById('seg1');
+            const seg2 = document.getElementById('seg2');
+            const seg3 = document.getElementById('seg3');
+            const seg4 = document.getElementById('seg4');
+            const hint = document.getElementById('pwHint');
+
+            [seg1, seg2, seg3, seg4].forEach(s => { s.className = 'h-1 rounded-full bg-outline-variant transition-colors'; });
+
+            if (score === 0) {
+                hint.textContent = 'Use 8+ chars with numbers & symbols';
+                hint.className = 'font-label-sm text-outline mt-2 block';
+            } else if (score === 1) {
+                seg1.classList.remove('bg-outline-variant');
+                seg1.classList.add('bg-error');
+                hint.textContent = 'Weak';
+                hint.className = 'font-label-sm text-error mt-2 block';
+            } else if (score === 2) {
+                [seg1, seg2].forEach(s => { s.classList.remove('bg-outline-variant'); s.classList.add('bg-warning'); });
+                hint.textContent = 'Fair';
+                hint.className = 'font-label-sm text-warning mt-2 block';
+            } else if (score === 3) {
+                [seg1, seg2, seg3].forEach(s => { s.classList.remove('bg-outline-variant'); s.classList.add('bg-primary'); });
+                hint.textContent = 'Good';
+                hint.className = 'font-label-sm text-primary mt-2 block';
+            } else if (score >= 4) {
+                [seg1, seg2, seg3, seg4].forEach(s => { s.classList.remove('bg-outline-variant'); s.classList.add('bg-success'); });
+                hint.textContent = 'Strong Password';
+                hint.className = 'font-label-sm text-success mt-2 block';
+            }
+        }
+    </script>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+    <script src="~/js/validation.js" asp-append-version="true"></script>
+    <script>
+        if (window.FormValidation && FormValidation.initRegisterValidation) {
+            FormValidation.initRegisterValidation();
+        }
+    </script>
+}

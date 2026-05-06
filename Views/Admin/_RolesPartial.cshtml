@@ -1,0 +1,39 @@
+@model IEnumerable<RoleResponse>
+
+<div class="cp-admin-table-card">
+    <table class="w-full text-left border-collapse">
+        <thead>
+            <tr class="bg-surface-2 text-muted font-label-sm text-[12px] uppercase tracking-wider border-b border-border">
+                <th class="px-6 py-4 font-bold">Role Name</th>
+                <th class="px-6 py-4 font-bold">Status</th>
+                <th class="px-6 py-4 font-bold text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+            @foreach (var role in Model) {
+                <tr class="hover:bg-surface-2 transition-colors">
+                    <td class="px-6 py-4 font-bold text-ink">@role.Name</td>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full @(role.IsDeleted ? "bg-error" : "bg-secondary")"></span>
+                            <span class="text-sm font-medium @(role.IsDeleted ? "text-error" : "text-secondary")">@(role.IsDeleted ? "Disabled" : "Active")</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex justify-end gap-2">
+                            <a asp-controller="Role" asp-action="Edit" asp-route-id="@role.Id" class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Edit">
+                                <span class="material-symbols-outlined text-[18px]">edit</span>
+                            </a>
+                            <form asp-controller="Role" asp-action="ToggleStatus" asp-route-id="@role.Id" method="post">
+                                @Html.AntiForgeryToken()
+                                <button class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Toggle Status">
+                                    <span class="material-symbols-outlined text-[18px]">@(role.IsDeleted ? "check_circle" : "block")</span>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

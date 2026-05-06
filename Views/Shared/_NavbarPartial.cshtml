@@ -1,0 +1,61 @@
+@{
+    var _ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    bool _isActive(string c) => _ctrl.Equals(c, StringComparison.OrdinalIgnoreCase);
+}
+
+<nav class="cp-navbar">
+    <div class="cp-navbar__container">
+        
+        <a class="cp-navbar__brand" asp-controller="Home" asp-action="Index">
+            <span class="material-symbols-outlined" style="color: var(--cp-primary); font-size: 24px;">work</span>
+            <span>CareerPath</span>
+        </a>
+
+        <button class="cp-navbar__toggle" data-action="toggle-nav" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+
+        <div class="cp-navbar__menu" id="cp-nav-menu">
+            <ul class="cp-navbar__links">
+                <li><a class="@(_isActive("Home") ? "active" : "")" asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a class="@(_isActive("Job") ? "active" : "")" asp-controller="Job" asp-action="Index">Find Jobs</a></li>
+                
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <li><a class="@(_isActive("JobApplication") ? "active" : "")" asp-controller="JobApplication" asp-action="Index">Applications</a></li>
+                    <li><a class="@(_isActive("Resume") ? "active" : "")" asp-controller="Resume" asp-action="UploadCv">AI Resume</a></li>
+                    <li><a class="@(_isActive("Roadmap") ? "active" : "")" asp-controller="Roadmap" asp-action="Index">Roadmaps</a></li>
+                    
+                    @if (User.HasClaim("permissions", "jobs:add"))
+                    {
+                        <li><a class="@(_isActive("Company") ? "active" : "")" asp-controller="Company" asp-action="Dashboard">Company</a></li>
+                    }
+                    
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li><a class="@(_isActive("Admin") ? "active" : "")" asp-controller="Admin" asp-action="Index">Admin</a></li>
+                    }
+                }
+            </ul>
+
+            <div class="cp-navbar__actions">
+                <!-- Theme Toggle -->
+                <button id="cp-theme-toggle" type="button" class="cp-theme-toggle" aria-label="Toggle Theme" style="background: none; border: none; cursor: pointer; padding: 8px; color: var(--cp-ink); display: flex; align-items: center; justify-content: center;">
+                    <span class="material-symbols-outlined">dark_mode</span>
+                </button>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Account" asp-action="Profile" class="cp-navbar__link-alt">Profile</a>
+                    <a asp-controller="Auth" asp-action="Logout" class="cp-btn cp-btn-primary cp-btn-sm">Logout</a>
+                }
+                else
+                {
+                    <a asp-controller="Auth" asp-action="Login" class="cp-navbar__link-alt">Sign In</a>
+                    <a asp-controller="Auth" asp-action="Register" class="cp-btn cp-btn-primary cp-btn-sm">Join Now</a>
+                }
+            </div>
+        </div>
+
+    </div>
+</nav>

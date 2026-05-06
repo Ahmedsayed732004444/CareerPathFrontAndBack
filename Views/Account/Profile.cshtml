@@ -1,0 +1,689 @@
+@model CareerPathFinal.Contracts.UserProfile.UserProfileResponse
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Digital Identity";
+}
+
+@section Head {
+    <style>
+        /* Profile Layout Classes */
+        .cp-profile-layout {
+            display: flex;
+            gap: var(--cp-space-8);
+            align-items: flex-start;
+        }
+
+        .cp-profile-sidebar {
+            flex: 0 0 340px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--cp-space-6);
+            position: sticky;
+            top: calc(72px + var(--cp-space-6));
+        }
+
+        .cp-profile-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: var(--cp-space-8);
+        }
+
+        /* Sidebar ID Card */
+        .cp-profile-id-card {
+            padding: var(--cp-space-8);
+            border-left: 4px solid var(--cp-primary);
+            text-align: center;
+        }
+
+        .cp-profile-avatar-wrapper {
+            position: relative;
+            width: 128px;
+            height: 128px;
+            margin: 0 auto var(--cp-space-6);
+        }
+
+        .cp-profile-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--cp-border-2);
+            box-shadow: var(--cp-shadow-sm);
+        }
+
+        .cp-profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-cover: cover;
+        }
+
+        .cp-profile-avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+
+        .cp-profile-name {
+            font-family: var(--cp-font-tight);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cp-ink);
+            margin-bottom: 4px;
+        }
+
+        .cp-profile-title {
+            color: var(--cp-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: var(--cp-space-4);
+        }
+
+        .cp-profile-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: var(--cp-space-6);
+        }
+
+        .cp-profile-info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--cp-muted);
+            font-size: 0.85rem;
+        }
+
+        .cp-profile-info-item .material-symbols-outlined {
+            font-size: 18px;
+        }
+
+        .cp-profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--cp-space-3);
+            margin-top: var(--cp-space-6);
+        }
+
+        /* CV Card */
+        .cp-profile-cv-card .cp-card-body {
+            padding: var(--cp-space-6);
+        }
+
+        .cp-cv-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--cp-space-4);
+            background: var(--cp-surface-2);
+            border: 1px solid var(--cp-border);
+            border-radius: var(--cp-radius);
+            margin-bottom: var(--cp-space-6);
+        }
+
+        .cp-cv-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cp-cv-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .cp-cv-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cp-cv-empty {
+            border: 2px dashed var(--cp-border);
+            padding: var(--cp-space-6);
+            border-radius: var(--cp-radius);
+            text-align: center;
+            margin-bottom: var(--cp-space-6);
+            color: var(--cp-muted);
+            font-size: 0.85rem;
+        }
+
+        .cp-link-btn {
+            display: block;
+            margin-top: 12px;
+            color: var(--cp-primary);
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+        }
+
+        /* Section Styling */
+        .cp-profile-section {
+            border-left: 4px solid var(--cp-primary);
+            padding: var(--cp-space-8);
+        }
+
+        .cp-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--cp-space-8);
+        }
+
+        .cp-section-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--cp-space-4);
+        }
+
+        .cp-section-number {
+            font-family: var(--cp-font-tight);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--cp-primary);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .cp-section-title {
+            font-family: var(--cp-font-tight);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--cp-ink);
+        }
+
+        .cp-section-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--cp-space-8);
+        }
+
+        .cp-field-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--cp-muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .cp-field-value {
+            font-size: 1.1rem;
+            color: var(--cp-ink);
+            font-weight: 400;
+        }
+
+        .cp-summary-text {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--cp-ink);
+            font-style: italic;
+        }
+
+        .cp-education-item {
+            display: flex;
+            gap: var(--cp-space-6);
+            align-items: flex-start;
+        }
+
+        .cp-education-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--cp-primary-light);
+            color: var(--cp-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--cp-radius-lg);
+        }
+
+        .cp-education-info {
+            flex: 1;
+        }
+
+        .cp-education-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .cp-education-degree {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--cp-ink);
+        }
+
+        .cp-education-year {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--cp-primary);
+            letter-spacing: 0.05em;
+        }
+
+        .cp-education-school {
+            color: var(--cp-muted);
+            font-weight: 500;
+        }
+
+        .cp-skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cp-skill-tag {
+            padding: 8px 16px;
+            background: var(--cp-surface-2);
+            border: 1px solid var(--cp-border);
+            border-radius: var(--cp-radius);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--cp-primary);
+            letter-spacing: 0.05em;
+            transition: all var(--cp-transition);
+        }
+
+        .cp-skill-tag:hover {
+            background: var(--cp-primary);
+            color: var(--cp-inverse);
+            border-color: var(--cp-primary);
+        }
+
+        .cp-profile-completion {
+            margin-top: var(--cp-space-10);
+        }
+
+        .cp-progress-bar-wrapper {
+            height: 8px;
+            background: var(--cp-surface-3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .cp-progress-bar-fill {
+            height: 100%;
+            background: var(--cp-success);
+            transition: width 1s ease-out;
+        }
+
+        .cp-progress-text {
+            text-align: right;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--cp-success);
+            letter-spacing: 0.05em;
+        }
+
+        @@media (max-width: 992px) {
+            .cp-profile-layout {
+                flex-direction: column;
+            }
+            .cp-profile-sidebar {
+                flex: none;
+                width: 100%;
+                position: static;
+            }
+            .cp-section-grid {
+                grid-template-columns: 1fr;
+                gap: var(--cp-space-6);
+            }
+        }
+    </style>
+}
+
+<div class="cp-page-header">
+    <div>
+        <h1 class="cp-page-title">Digital Identity</h1>
+        <p class="cp-page-subtitle">Manage your professional path and public presence.</p>
+    </div>
+</div>
+
+<div class="cp-profile-layout">
+    <!-- Sidebar -->
+    <aside class="cp-profile-sidebar">
+        <div class="cp-card cp-profile-id-card">
+            <div class="cp-profile-avatar-wrapper">
+                 <div class="cp-profile-avatar">
+                    <img src="@(!string.IsNullOrEmpty(Model?.ProfilePictureUrl) ? Model.ProfilePictureUrl : $"https://ui-avatars.com/api/?name={Uri.EscapeDataString(Model?.FullName ?? "User")}&size=128&background=0f0e17&color=fff&bold=true")" alt="Avatar" />
+                 </div>
+                 <form asp-action="UploadPicture" asp-controller="Account" class="cp-profile-avatar-edit" enctype="multipart/form-data" id="picForm" method="post">
+                    @Html.AntiForgeryToken()
+                    <label for="picInput" class="cp-btn cp-btn-icon cp-btn-primary">
+                        <span class="material-symbols-outlined">photo_camera</span>
+                        <input id="picInput" name="ProfilePicture" type="file" hidden onchange="validateProfilePicture(this)" />
+                    </label>
+                 </form>
+            </div>
+            
+            <h2 class="cp-profile-name">@(Model?.FullName ?? "—")</h2>
+            <p class="cp-profile-title">@(Model?.JobTitle ?? "—")</p>
+            
+            <div class="cp-profile-info-list">
+                <div class="cp-profile-info-item">
+                    <span class="material-symbols-outlined">business</span>
+                    <span>@(Model?.CurrentCompany ?? "—")</span>
+                </div>
+                <div class="cp-profile-info-item">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>@(Model?.City ?? "—"), @(Model?.Country ?? "—")</span>
+                </div>
+            </div>
+            
+            <div class="cp-divider"></div>
+            
+            <div class="cp-profile-actions">
+                <a asp-action="ChangePassword" asp-controller="Account" class="cp-btn cp-btn-secondary cp-btn-full ajax-edit-btn">
+                    <span class="material-symbols-outlined">lock</span>
+                    CHANGE PASSWORD
+                </a>
+                <a asp-action="PublicProfile" asp-controller="Account" class="cp-btn cp-btn-primary cp-btn-full">
+                    VIEW PUBLIC PROFILE
+                </a>
+            </div>
+        </div>
+        
+        <!-- CV Card -->
+        <div class="cp-card cp-profile-cv-card">
+            <div class="cp-card-header">
+                <h3 class="cp-card-title">Curriculum Vitae</h3>
+                <span class="material-symbols-outlined text-success">description</span>
+            </div>
+            <div class="cp-card-body">
+                @if (!string.IsNullOrEmpty(Model?.CvFileUrl))
+                {
+                    <div class="cp-cv-item">
+                        <div class="cp-cv-info">
+                            <span class="material-symbols-outlined text-primary">picture_as_pdf</span>
+                            <span class="cp-cv-name">Your CV</span>
+                        </div>
+                        <div class="cp-cv-actions">
+                            <a href="@Model.CvFileUrl" target="_blank" class="cp-btn-icon"><span class="material-symbols-outlined">visibility</span></a>
+                            <form asp-action="DeleteCv" asp-controller="Account" method="post" style="display:inline">@Html.AntiForgeryToken()<button type="submit" class="cp-btn-icon text-danger"><span class="material-symbols-outlined">delete</span></button></form>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="cp-cv-empty">
+                        <p>No CV uploaded yet.</p>
+                        <form asp-action="UploadCv" asp-controller="Resume" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <label class="cp-link-btn" id="cvLabel">
+                                UPLOAD CV
+                                <input name="CvFile" id="cvFile" type="file" hidden onchange="validateProfileCv(this)" accept=".pdf,.doc,.docx"/>
+                            </label>
+                        </form>
+                    </div>
+                }
+                
+                <a asp-action="Match" asp-controller="Resume" class="cp-btn cp-btn-success cp-btn-full cp-btn-with-arrow">
+                    <span>FIND MATCHING JOBS</span>
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <div class="cp-profile-main">
+        <!-- Section 01 -->
+        <section class="cp-card cp-profile-section">
+            <div class="cp-section-header">
+                <div class="cp-section-title-wrapper">
+                    <span class="cp-section-number">01</span>
+                    <h3 class="cp-section-title">Basic Info</h3>
+                </div>
+                <a asp-action="EditBasicInfo" asp-controller="Account" class="cp-btn-icon ajax-edit-btn"><span class="material-symbols-outlined">edit</span></a>
+            </div>
+            <div class="cp-section-grid">
+                <div class="cp-field">
+                    <label class="cp-field-label">FULL NAME</label>
+                    <p class="cp-field-value">@(Model?.FullName ?? "—")</p>
+                </div>
+                <div class="cp-field">
+                    <label class="cp-field-label">EMAIL ADDRESS</label>
+                    <p class="cp-field-value">@(Model?.Email ?? "—")</p>
+                </div>
+                <div class="cp-field">
+                    <label class="cp-field-label">EXPERIENCE</label>
+                    <p class="cp-field-value">@(Model?.YearsOfExperience.HasValue == true ? $"{Model.YearsOfExperience} yrs" : "—")</p>
+                </div>
+                <div class="cp-field">
+                    <label class="cp-field-label">GENDER</label>
+                    <p class="cp-field-value">@(Model?.Gender?.ToString() ?? "—")</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 02 -->
+        <section class="cp-card cp-profile-section">
+             <div class="cp-section-header">
+                <div class="cp-section-title-wrapper">
+                    <span class="cp-section-number">02</span>
+                    <h3 class="cp-section-title">Summary</h3>
+                </div>
+                <a asp-action="EditBasicInfo" asp-controller="Account" class="cp-btn-icon ajax-edit-btn"><span class="material-symbols-outlined">edit</span></a>
+            </div>
+            <div class="cp-section-content">
+                <p class="cp-summary-text">@(Model?.Summary ?? "Add a professional summary to stand out to employers.")</p>
+            </div>
+        </section>
+        
+        <!-- Section 03 -->
+        <section class="cp-card cp-profile-section">
+            <div class="cp-section-header">
+                <div class="cp-section-title-wrapper">
+                    <span class="cp-section-number">03</span>
+                    <h3 class="cp-section-title">Education</h3>
+                </div>
+                <a asp-action="EditEducation" asp-controller="Account" class="cp-btn-icon ajax-edit-btn"><span class="material-symbols-outlined">edit</span></a>
+            </div>
+            <div class="cp-section-content">
+                @if(!string.IsNullOrEmpty(Model?.University)) {
+                    <div class="cp-education-item">
+                        <div class="cp-education-icon"><span class="material-symbols-outlined">school</span></div>
+                        <div class="cp-education-info">
+                            <div class="cp-education-row">
+                                <h4 class="cp-education-degree">@(Model?.Degree ?? "—")</h4>
+                                <span class="cp-education-year">Graduated: @(Model?.GraduationYear?.ToString() ?? "—")</span>
+                            </div>
+                            <p class="cp-education-school">@(Model?.University ?? "—")</p>
+                        </div>
+                    </div>
+                } else {
+                    <p class="cp-empty-text italic text-muted">No education details added.</p>
+                }
+            </div>
+        </section>
+        
+        <!-- Section 04 -->
+        <section class="cp-card cp-profile-section">
+             <div class="cp-section-header">
+                <div class="cp-section-title-wrapper">
+                    <span class="cp-section-number">04</span>
+                    <h3 class="cp-section-title">Skills & Expertise</h3>
+                </div>
+                <a asp-action="EditBasicInfo" asp-controller="Account" class="cp-btn-icon ajax-edit-btn"><span class="material-symbols-outlined">edit</span></a>
+            </div>
+            <div class="cp-section-content">
+                <div class="cp-skills-list">
+                    @if(Model?.Skills?.Any() == true) { 
+                        foreach (var skill in Model.Skills) {
+                            <span class="cp-skill-tag">@skill</span> 
+                        } 
+                    } else { 
+                        <p class="cp-empty-text italic text-muted">No skills added.</p> 
+                    }
+                </div>
+                
+                <div class="cp-profile-completion">
+                    <label class="cp-field-label">CAREER PROGRESSION</label>
+                    <div class="cp-progress-bar-wrapper">
+                        <div class="cp-progress-bar-fill" style="width: 75%;"></div>
+                    </div>
+                    <p class="cp-progress-text">75% PROFILE COMPLETION</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- AJAX Modal -->
+<div id="ajaxModal" class="fixed inset-0 z-[100] hidden bg-surface-2/50 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300">
+    <div class="bg-surface rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative" id="ajaxModalContent">
+        <!-- Content loaded via AJAX -->
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.ajax-edit-btn');
+            if (!btn) return;
+            
+            e.preventDefault();
+            let url = btn.href || btn.getAttribute('href');
+            if (!url) return;
+
+            const modal = document.getElementById('ajaxModal');
+            const modalContent = document.getElementById('ajaxModalContent');
+            let isSubmitting = false;
+
+            function openModal() {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modalContent.classList.remove('scale-95');
+                }, 10);
+            }
+
+            window.closeAjaxModal = function() {
+                modal.classList.add('opacity-0');
+                modalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modalContent.innerHTML = '';
+                }, 300);
+            };
+
+            modalContent.innerHTML = '<div class="p-12 flex justify-center items-center"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>';
+            openModal();
+
+            try {
+                const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                if (response.ok) {
+                    modalContent.innerHTML = await response.text();
+                    attachFormSubmit(url);
+                } else {
+                    modalContent.innerHTML = '<div class="p-8 text-center text-error">Failed to load content.</div>';
+                }
+            } catch (err) {
+                modalContent.innerHTML = '<div class="p-8 text-center text-error">An error occurred.</div>';
+            }
+
+            function attachFormSubmit(url) {
+                const form = modalContent.querySelector('form');
+                if (!form) return;
+
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    if (isSubmitting) return;
+                    isSubmitting = true;
+
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn ? submitBtn.innerHTML : '';
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = 'Saving...';
+                    }
+
+                    const formData = new FormData(form);
+
+                    try {
+                        const response = await fetch(form.action || url, {
+                            method: form.method || 'POST',
+                            body: formData,
+                            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                        });
+
+                        if (response.redirected || response.url.includes('/Account/Profile')) {
+                            modalContent.innerHTML = `
+                                <div class="p-12 text-center">
+                                    <span class="material-symbols-outlined text-4xl text-secondary mb-4" style="font-size: 64px; color: var(--cp-success);">check_circle</span>
+                                    <h3 class="text-2xl font-bold text-on-surface">Saved successfully!</h3>
+                                    <p class="text-on-surface-variant mt-2">Refreshing your profile...</p>
+                                </div>
+                            `;
+                            setTimeout(() => {
+                                window.location.reload();
+                            }, 1000);
+                        } else {
+                            modalContent.innerHTML = await response.text();
+                            attachFormSubmit(url);
+                        }
+                    } catch (err) {
+                        alert('An error occurred while saving.');
+                    } finally {
+                        isSubmitting = false;
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalBtnText;
+                        }
+                    }
+                });
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('ajaxModal');
+            if (modal && e.target === modal) {
+                if (window.closeAjaxModal) window.closeAjaxModal();
+            }
+        });
+
+        function validateProfilePicture(input) {
+            if (!input.files || input.files.length === 0) return;
+            const file = input.files[0];
+            const allowed = ['image/jpeg', 'image/png'];
+            if (!allowed.includes(file.type)) {
+                alert('Please upload a valid JPEG or PNG image.');
+                input.value = '';
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Profile picture size must be under 2MB.');
+                input.value = '';
+                return;
+            }
+            document.getElementById('picForm').submit();
+        }
+
+        function validateProfileCv(input) {
+            if (!input.files || input.files.length === 0) return;
+            const file = input.files[0];
+            const allowed = ['.pdf', '.doc', '.docx'];
+            const ext = '.' + file.name.split('.').pop().toLowerCase();
+            if (!allowed.includes(ext)) {
+                alert('Please upload a PDF, DOC, or DOCX file.');
+                input.value = '';
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                alert('CV file size must be under 5MB.');
+                input.value = '';
+                return;
+            }
+            document.getElementById('cvLabel').textContent = '?? ' + file.name;
+            input.closest('form').submit();
+        }
+    </script>
+    <script src="~/js/profile.js" asp-append-version="true"></script>
+}
+
+
+
+
+

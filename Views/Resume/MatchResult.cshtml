@@ -1,0 +1,133 @@
+@using CareerPathFinal.Contracts.Match
+@model List<JobMatchResult>
+@{
+    ViewData["Title"] = "Job Matches";
+}
+
+@await Html.PartialAsync("_TailwindConfig")
+
+@section Head {
+    @* Using global Tailwind config from _Layout *@
+}
+
+<main class="cp-page relative">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+            <span class="font-label-md text-primary uppercase mb-2 block">CANDIDATE DASHBOARD</span>
+            <h1 class="font-headline-xl text-on-background">Job Matches</h1>
+            <p class="font-body-lg text-on-surface-variant mt-2">AI-driven precision matching based on your latest CV analysis.</p>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <a asp-action="UploadCv" asp-controller="Resume" class="cp-btn cp-btn-secondary">
+                <span class="material-symbols-outlined mr-2">refresh</span>
+                Re-analyze CV
+            </a>
+        }
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="cp-alert cp-alert-error mb-12">
+            <span class="material-symbols-outlined mr-4">warning</span>
+            <div>
+                <h3 class="font-headline-md">System Interruption</h3>
+                <p class="opacity-80">@TempData["Error"]</p>
+            </div>
+        </div>
+        <div class="cp-empty py-24">
+            <div class="w-48 h-48 bg-surface-container rounded-full flex items-center justify-center mb-8">
+                <span class="material-symbols-outlined text-8xl text-outline opacity-40">search_off</span>
+            </div>
+            <h2 class="cp-empty__title">No matches found yet</h2>
+            <p class="cp-empty__text">@TempData["Error"]</p>
+            <a asp-action="UploadCv" asp-controller="Resume" class="cp-btn cp-btn-primary mt-8">
+                Upload New CV
+            </a>
+        </div>
+    }
+    else if (Model == null || !Model.Any())
+    {
+        <div class="cp-empty py-24">
+            <div class="w-48 h-48 bg-surface-container rounded-full flex items-center justify-center mb-8">
+                <span class="material-symbols-outlined text-8xl text-outline opacity-40">search_off</span>
+            </div>
+            <h2 class="cp-empty__title">No matches found yet</h2>
+            <p class="cp-empty__text">Upload a more detailed CV or adjust your career preferences to see job matches.</p>
+            <a asp-action="UploadCv" asp-controller="Resume" class="cp-btn cp-btn-primary mt-8">
+                Upload New CV
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="cp-grid-3">
+            @foreach (var job in Model.OrderByDescending(j => j.match_percentage))
+            {
+                var pct = (int)Math.Round(job.match_percentage);
+                var borderColor = pct >= 70 ? "border-emerald-600" : pct >= 45 ? "border-amber-600" : "border-red-600";
+                var barColor = pct >= 70 ? "bg-emerald-600" : pct >= 45 ? "bg-amber-600" : "bg-red-600";
+                var pctTextColor = pct >= 70 ? "text-emerald-700" : pct >= 45 ? "text-amber-600" : "text-red-700";
+                var matchedChip = "bg-emerald-600/10 text-emerald-700 border border-emerald-600/20";
+                var missingChip = "bg-red-600/10 text-red-700 border border-red-600/20";
+
+                <div class="cp-card cp-card--glass border-l-4 border-l-primary group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <p class="font-label-sm text-outline mb-1 uppercase tracking-widest">ID: @job.job_id</p>
+                            <h3 class="font-headline-md text-on-background group-hover:text-primary transition-colors">@job.job_title</h3>
+                        </div>
+                        <div class="flex flex-col items-end">
+                            <span class="text-primary font-bold text-4xl">@pct<span class="text-xl">%</span></span>
+                            <span class="font-label-sm text-primary uppercase">MATCH</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+                            <div class="h-full bg-primary" style="width:@pct%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6 flex-grow">
+                        @if (job.matched_skills?.Any() == true)
+                        {
+                            <div>
+                                <h4 class="font-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">MATCHED SKILLS</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    @foreach (var skill in job.matched_skills)
+                                    {
+                                        <span class="cp-badge cp-badge-success">@skill</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        @if (job.missing_skills?.Any() == true)
+                        {
+                            <div>
+                                <h4 class="font-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">MISSING SKILLS</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    @foreach (var skill in job.missing_skills)
+                                    {
+                                        <span class="cp-badge cp-badge-error">@skill</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mt-auto pt-6 border-t border-outline-variant">
+                        <a asp-action="Details" asp-controller="Job" asp-route-id="@job.job_id" class="cp-btn cp-btn-primary w-full">
+                            VIEW JOB <span class="material-symbols-outlined ml-2">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+@section Scripts {
+    <script src="~/js/resume.js" asp-append-version="true"></script>
+}

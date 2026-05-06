@@ -1,0 +1,58 @@
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "_Layout";
+}
+
+<!-- Decorative Background Element -->
+<div class="absolute top-0 right-0 w-64 h-64 opacity-5 pointer-events-none -z-10 overflow-hidden">
+<svg viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.3,-69.2,70.1,-57.9,78.7,-44.5C87.3,-31.1,92.7,-15.5,91.2,-0.9C89.6,13.8,81.1,27.5,71.5,40.1C61.8,52.7,51,64.1,38.1,72.2C25.3,80.3,12.6,85.2,-0.9,86.8C-14.4,88.4,-28.9,86.7,-41.5,79.5C-54.2,72.4,-65,59.8,-73.3,46.3C-81.6,32.8,-87.3,18.4,-88.4,3.4C-89.6,-11.6,-86.1,-27.2,-78.2,-41.1C-70.3,-55,-58.1,-67.2,-43.8,-74C-29.5,-80.7,-14.8,-82.1,0.5,-83C15.8,-83.8,31.1,-83.7,44.7,-76.4Z" fill="var(--cp-primary)" transform="translate(100 100)"></path>
+</svg>
+</div>
+<div class="max-w-4xl">
+<header class="mb-12">
+<span class="font-label-caps text-label-caps text-primary mb-4 block uppercase">Expertise Management</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-4">Edit Skills &amp; Expertise</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Define your professional edge. Your skill set drives the precision of your AI-powered career recommendations and visibility to potential mentors.
+                    </p>
+</header>
+<form asp-action="EditSkills" asp-controller="Account" class="space-y-8" id="skillsForm" method="post">
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skillsContainer">
+<!-- Add New Skill Trigger -->
+<button class="group bg-surface-container hover:bg-primary-fixed/10 border-2 border-dashed border-outline-variant hover:border-primary/30 rounded-lg p-6 flex flex-col items-center justify-center gap-4 transition-all min-h-[220px]" onclick="addSkill()" type="button">
+<div class="w-12 h-12 rounded-full bg-surface flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="add">add</span>
+</div>
+<span class="font-headline-md text-on-surface-variant group-hover:text-primary transition-colors">Add New Skill</span>
+</button>
+</div>
+<!-- Actions -->
+<div class="flex items-center justify-end gap-4 pt-12 border-t border-outline-variant">
+<a class="px-8 py-3 rounded-lg font-label-caps text-label-caps text-primary border border-primary hover:bg-primary-fixed/10 transition-all active:scale-95" href="#" onclick="window.closeAjaxModal && window.closeAjaxModal(); return false;">
+                            Cancel Changes
+                        </a>
+<button class="px-8 py-3 rounded-lg font-label-caps text-label-caps bg-primary text-on-primary shadow-lg shadow-indigo-200 hover:bg-primary-container transition-all active:scale-95" type="submit">
+                            Save Career Identity
+                        </button>
+</div>
+</form>
+<!-- Achievement Preview Section -->
+<section class="mt-24 bg-surface border border-outline-variant p-10 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 -mr-16 -mt-16 rounded-full"></div>
+<div class="relative z-10 flex flex-col md:flex-row gap-8 items-center">
+<div class="w-20 h-20 bg-secondary-container rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl" data-icon="workspace_premium" data-weight="fill">workspace_premium</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Strengthen Your Pathway</h3>
+<p class="text-on-surface-variant font-body-md">Profiles with 5 or more verified skills are 3x more likely to match with high-tier mentors in the next quarter.</p>
+</div>
+<div class="w-full md:w-48 bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-3/4"></div>
+</div>
+</div>
+</section>
+</div>

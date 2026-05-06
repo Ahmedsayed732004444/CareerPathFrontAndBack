@@ -1,0 +1,38 @@
+/* ================================================================
+   ALERTS COMPONENTS
+   ================================================================ */
+
+.cp-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--cp-space-3);
+    padding: var(--cp-space-4);
+    border-radius: var(--cp-radius-lg);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.cp-alert-success, .cp-alert--success {
+    background: var(--cp-success-light);
+    border: 1px solid var(--cp-success-muted);
+    color: var(--cp-success);
+}
+
+.cp-alert-error, .cp-alert--error {
+    background: var(--cp-danger-light);
+    border: 1px solid var(--cp-danger-muted);
+    color: var(--cp-danger);
+}
+
+.cp-alert-warning, .cp-alert--warning {
+    background: var(--cp-warning-light);
+    border: 1px solid var(--cp-warning-muted);
+    color: var(--cp-warning);
+}
+
+.cp-alert-info, .cp-alert--info {
+    background: var(--cp-primary-light);
+    border: 1px solid var(--cp-primary-muted);
+    color: var(--cp-primary);
+}

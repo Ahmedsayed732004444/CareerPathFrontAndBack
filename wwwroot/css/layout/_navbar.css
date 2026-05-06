@@ -1,0 +1,245 @@
+/* ================================================================
+   NAVBAR LAYOUT COMPONENTS
+   ================================================================ */
+
+.cp-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: clamp(56px, 8vh, 72px); /* ارتفاع مرن */
+    background: var(--cp-nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--cp-border);
+    transition: all var(--cp-theme-transition);
+}
+
+/* Scrolled state — add via JS: document.querySelector('.cp-navbar').classList.toggle('is-scrolled', window.scrollY > 8) */
+.cp-navbar.is-scrolled {
+    box-shadow: var(--cp-shadow-sm);
+    border-bottom-color: var(--cp-border-2);
+}
+
+.cp-navbar__container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(var(--cp-space-3), 5vw, var(--cp-space-6));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* Brand */
+.cp-navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-2);
+    font-family: var(--cp-font-tight);
+    font-weight: var(--cp-font-weight-black);
+    font-size: 1.25rem;
+    color: var(--cp-ink);
+    text-decoration: none;
+    transition: opacity var(--cp-transition);
+}
+
+.cp-navbar__brand:hover {
+    opacity: 0.85;
+}
+
+.cp-navbar__brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cp-primary);
+    box-shadow: var(--cp-shadow-glow-primary);
+}
+
+/* Center nav links */
+.cp-navbar__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-6);
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.cp-navbar__links {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cp-navbar__links a {
+    display: block;
+    padding: var(--cp-space-2) var(--cp-space-3);
+    border-radius: var(--cp-radius);
+    color: var(--cp-muted);
+    text-decoration: none;
+    font-weight: var(--cp-font-weight-medium);
+    font-size: 0.875rem;
+    transition: background var(--cp-transition), color var(--cp-transition);
+    position: relative;
+}
+
+.cp-navbar__links a:hover {
+    background: var(--cp-surface-3);
+    color: var(--cp-ink);
+}
+
+.cp-navbar__links a.active {
+    background: var(--cp-primary-muted);
+    color: var(--cp-primary);
+    font-weight: 600;
+}
+
+/* Right-side actions */
+.cp-navbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--cp-space-2);
+}
+
+/* Alt link (profile / login) */
+.cp-navbar__link-alt {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cp-space-1);
+    padding: var(--cp-space-2) var(--cp-space-3);
+    border-radius: var(--cp-radius);
+    color: var(--cp-muted);
+    text-decoration: none;
+    font-weight: var(--cp-font-weight-medium);
+    font-size: 0.875rem;
+    transition: background var(--cp-transition), color var(--cp-transition);
+}
+
+.cp-navbar__link-alt:hover {
+    background: var(--cp-surface-3);
+    color: var(--cp-ink);
+}
+
+/* Theme toggle */
+.cp-navbar__theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--cp-radius);
+    border: 1px solid var(--cp-border);
+    background: var(--cp-surface);
+    color: var(--cp-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--cp-transition), color var(--cp-transition), border-color var(--cp-transition);
+}
+
+.cp-navbar__theme-btn:hover {
+    background: var(--cp-surface-3);
+    color: var(--cp-ink);
+    border-color: var(--cp-border-2);
+}
+
+/* Hamburger */
+.cp-navbar__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    gap: 3px;
+    background: var(--cp-surface);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--cp-radius);
+    cursor: pointer;
+    transition: background var(--cp-transition), border-color var(--cp-transition);
+}
+
+.cp-navbar__toggle:hover {
+    background: var(--cp-surface-3);
+}
+
+.cp-navbar__toggle span {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--cp-ink);
+    border-radius: 1px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Animated X state */
+.cp-navbar__toggle.is-open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+}
+
+.cp-navbar__toggle.is-open span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.cp-navbar__toggle.is-open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ── Responsive Mobile Menu ──────────────────────────────────── */
+@media (max-width: 768px) {
+    .cp-navbar__toggle {
+        display: flex;
+    }
+
+    .cp-navbar__menu {
+        display: none;
+        position: absolute;
+        top: 100%; /* عشان يفتح تحت النافبار بالظبط */
+        left: 0;
+        width: 100%;
+        background: var(--cp-surface);
+        border-bottom: 1px solid var(--cp-border);
+        flex-direction: column;
+        padding: var(--cp-space-4);
+        gap: var(--cp-space-4);
+        box-shadow: var(--cp-shadow-md);
+        transform: translateY(-10px);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .cp-navbar__menu.is-open {
+        display: flex;
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .cp-navbar__actions {
+        width: 100%;
+        padding-top: var(--cp-space-3);
+        border-top: 1px solid var(--cp-border);
+        flex-direction: column;
+    }
+    
+    .cp-navbar__actions .cp-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .cp-navbar__container {
+        padding: 0 var(--cp-space-3);
+    }
+
+    .cp-navbar__brand {
+        font-size: 1rem;
+    }
+
+    /* Hide text in action buttons, keep icons only */
+    .cp-navbar__link-alt span:not(.material-symbols-outlined) {
+        display: none;
+    }
+}

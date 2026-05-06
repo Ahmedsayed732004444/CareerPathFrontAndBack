@@ -1,0 +1,230 @@
+/* ================================================================
+   BUTTONS COMPONENTS
+   ================================================================ */
+
+.cp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cp-space-2);
+    padding: 10px 20px;
+    border-radius: var(--cp-radius);
+    font-family: var(--cp-font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.cp-btn:disabled,
+.cp-btn[disabled] {
+    background: var(--cp-btn-disabled-bg) !important;
+    border-color: var(--cp-btn-disabled-border) !important;
+    color: var(--cp-btn-disabled-text) !important;
+    opacity: 0.7;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.cp-btn:focus-visible {
+    outline: 2px solid var(--cp-primary);
+    outline-offset: 2px;
+}
+
+/* Primary */
+.cp-btn-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+.cp-btn-primary:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
+    border-color: rgba(37, 99, 235, 0.5);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.cp-btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Secondary */
+.cp-btn-secondary,
+.cp-btn--outline {
+    background: var(--cp-surface);
+    border-color: var(--cp-border-2);
+    color: var(--cp-ink);
+}
+
+.cp-btn-secondary:hover,
+.cp-btn--outline:hover {
+    border-color: var(--cp-primary);
+    color: var(--cp-primary);
+    background: var(--cp-primary-light);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.cp-btn-secondary:active {
+    transform: translateY(0);
+}
+
+html.dark .cp-btn-secondary,
+html.dark .cp-btn--outline {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+html.dark .cp-btn-secondary:hover,
+html.dark .cp-btn--outline:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Ghost */
+.cp-btn--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--cp-muted);
+}
+
+.cp-btn--ghost:hover {
+    background: var(--cp-surface-3);
+    color: var(--cp-ink);
+}
+
+/* Danger */
+.cp-btn-danger,
+.cp-btn--danger {
+    background: var(--cp-danger);
+    border-color: var(--cp-danger);
+    color: var(--cp-inverse);
+}
+
+.cp-btn-danger:hover,
+.cp-btn--danger:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: var(--cp-inverse);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+}
+
+/* Success */
+.cp-btn-success {
+    background: var(--cp-success);
+    border-color: var(--cp-success);
+    color: var(--cp-inverse);
+}
+
+.cp-btn-success:hover {
+    background: #047857;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+    color: var(--cp-inverse);
+}
+
+/* Warning */
+.cp-btn-warning {
+    background: var(--cp-warning);
+    border-color: var(--cp-warning);
+    color: var(--cp-inverse);
+}
+
+.cp-btn-warning:hover {
+    background: #b45309;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
+    color: var(--cp-inverse);
+}
+
+/* Upgrade */
+.cp-btn-upgrade,
+.cp-btn--upgrade {
+    background: linear-gradient(135deg, var(--cp-primary), var(--cp-purple));
+    border-color: transparent;
+    color: var(--cp-inverse);
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.35);
+    font-weight: 600;
+}
+
+.cp-btn-upgrade:hover,
+.cp-btn--upgrade:hover {
+    background: linear-gradient(135deg, var(--cp-primary-hover), #5558e3);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+    color: var(--cp-inverse);
+}
+
+/* Sizes */
+.cp-btn-xs, .cp-btn--xs {
+    padding: 5px 12px;
+    font-size: 0.75rem;
+}
+
+.cp-btn-sm, .cp-btn--sm {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+}
+
+.cp-btn-lg, .cp-btn--lg {
+    padding: 13px 26px;
+    font-size: 1rem;
+}
+
+.cp-btn--full {
+    width: 100%;
+}
+
+/* Icon-only */
+.cp-btn--icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--cp-radius);
+    overflow: hidden;
+}
+
+/* Nav ghost */
+.cp-btn-nav-ghost {
+    background: transparent;
+    border-color: var(--cp-border-2);
+    color: var(--cp-muted);
+}
+
+.cp-btn-nav-ghost:hover {
+    background: var(--cp-surface-2);
+    color: var(--cp-ink);
+}
+
+html.dark .cp-btn-nav-ghost {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.85);
+}
+
+html.dark .cp-btn-nav-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    color: #ffffff;
+}

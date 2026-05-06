@@ -1,0 +1,67 @@
+@model CareerPathFinal.Contracts.Roles.RoleRequest
+@{
+    ViewData["Title"] = "Edit Role";
+    var allPermissions = ViewBag.AllPermissions as IList<string?> ?? new List<string?>();
+    var roleId = ViewBag.RoleId as string;
+}
+
+<main class="cp-page">
+    <div class="max-w-3xl mx-auto">
+        <div class="mb-8 flex items-center gap-4">
+            <a href="/Role/Index" class="cp-btn cp-btn-secondary cp-btn-icon">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="font-headline-xl text-on-background">Edit Role</h1>
+                <p class="font-body-md text-on-surface-variant mt-1">Modify access levels and permissions</p>
+            </div>
+        </div>
+
+        <div class="cp-card cp-glass p-8">
+            <form asp-action="Edit" asp-route-id="@roleId" method="post" class="space-y-6">
+                @Html.AntiForgeryToken()
+                
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                {
+                    <div class="cp-alert cp-alert-error mb-6">
+                        <span class="material-symbols-outlined mr-3">error</span>
+                        <div asp-validation-summary="ModelOnly"></div>
+                    </div>
+                }
+
+                <div class="cp-form-group">
+                    <label asp-for="Name" class="cp-label">Role Name</label>
+                    <input asp-for="Name" class="cp-input" placeholder="e.g. System Administrator" />
+                    <span asp-validation-for="Name" class="cp-form-error"></span>
+                </div>
+
+                <div class="cp-form-group">
+                    <label class="cp-label mb-4 block">Update Permissions</label>
+                    <div class="cp-card bg-surface-container/30 border-outline-variant/30 p-4 grid grid-cols-1 md:grid-cols-2 gap-3 max-h-80 overflow-y-auto">
+                        @foreach (var permission in allPermissions)
+                        {
+                            if (permission == null) continue;
+                            var isChecked = Model?.Permissions?.Contains(permission) == true;
+                            <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container cursor-pointer transition-colors border border-transparent hover:border-outline-variant/30">
+                                <input type="checkbox" name="Permissions" value="@permission" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" @(isChecked ? "checked" : "") />
+                                <span class="font-body-md text-on-surface">@permission</span>
+                            </label>
+                        }
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-8 border-t border-outline-variant/20 mt-8">
+                    <button type="submit" class="cp-btn cp-btn-primary flex-1">
+                        <span class="material-symbols-outlined mr-2">save</span>
+                        Save Changes
+                    </button>
+                    <a asp-action="Index" class="cp-btn cp-btn-secondary px-8">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

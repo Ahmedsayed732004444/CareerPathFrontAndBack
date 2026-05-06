@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="cp-empty" style="margin-top: var(--cp-space-10);">
+    <span class="cp-empty__icon">&#x1F512;</span>
+    <h2 class="cp-empty__title">Access Denied</h2>
+    <p class="cp-empty__text">You don't have permission to view this page. If you believe this is an error, please contact your administrator.</p>
+    <a href="javascript:void(0)" onclick="if(document.referrer && document.referrer.includes(window.location.hostname)){history.back();}else{window.location.href='/Home/Index';}" class="cp-btn cp-btn--primary">
+        <span class="material-symbols-outlined">arrow_back</span>
+        Back to Home
+    </a>
+</div>

@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Browse Jobs";
+    var searchVal = Context.Request.Query["SearchValue"].ToString();
+    var sortCol = Context.Request.Query["SortColumn"].ToString();
+}
+
+<main class="cp-page px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto pb-12 md:pb-24 pt-8 md:pt-12">
+        
+        <div class="fixed -top-[10%] -right-[5%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-primary/5 rounded-full blur-[80px] md:blur-[120px] -z-10 pointer-events-none"></div>
+        <div class="fixed top-1/2 -left-[10%] w-[250px] md:w-[400px] h-[250px] md:h-[400px] bg-secondary/5 rounded-full blur-[80px] md:blur-[100px] -z-10 pointer-events-none"></div>
+
+        <div class="cp-card cp-glass p-2 sm:p-3 mb-6 md:mb-10 flex flex-col lg:flex-row items-stretch gap-2 lg:gap-0 shadow-xl shadow-primary/5 rounded-2xl lg:rounded-full border border-outline-variant/20">
+            <div class="flex-1 relative group">
+                <span class="material-symbols-outlined absolute left-4 lg:left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-lg md:text-xl">search</span>
+                <input class="cp-input w-full !pl-10 lg:!pl-12 !py-2.5 lg:!py-3 text-sm !bg-transparent !border-transparent hover:!border-outline-variant/30 !ring-0"
+                       placeholder="Title, keywords, or company..."
+                       type="search"
+                       id="job-search-input"
+                       name="SearchValue"
+                       value="@searchVal"
+                       hx-get="/Job"
+                       hx-target="#jobs-results"
+                       hx-swap="innerHTML"
+                       hx-push-url="true"
+                       hx-trigger="input changed delay:400ms, search"
+                       hx-indicator="#jobs-spinner"
+                       hx-include="#sort-select"
+                       autocomplete="off" />
+            </div>
+            
+            <div class="block lg:hidden h-px bg-outline-variant/30 w-full my-1"></div>
+            <div class="hidden lg:block w-px bg-outline-variant/30 my-2 mx-2"></div>
+            
+            <div class="flex-1 relative group">
+                <span class="material-symbols-outlined absolute left-4 lg:left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors text-lg md:text-xl">location_on</span>
+                <input class="cp-input w-full !pl-10 lg:!pl-12 !py-2.5 lg:!py-3 text-sm !bg-transparent !border-transparent hover:!border-outline-variant/30 !ring-0"
+                       placeholder="City, State or Remote..."
+                       type="text"
+                       name="Location" />
+            </div>
+            
+            <button class="cp-btn cp-btn-primary w-full lg:w-auto justify-center px-6 lg:px-8 py-2.5 lg:py-3 !rounded-xl lg:!rounded-full shadow-md shadow-primary/30 mt-2 lg:mt-0 text-sm font-medium">
+                Find Work
+            </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-between gap-4 md:gap-6 mb-8 md:mb-10">
+            
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <button class="cp-btn cp-btn-secondary flex-1 sm:flex-none justify-center !py-2 !px-4 text-xs sm:!text-[11px] !rounded-full group">
+                    <span class="material-symbols-outlined text-[16px] sm:text-[18px] mr-1.5 opacity-60 group-hover:opacity-100 group-hover:text-primary transition-all">cloud_done</span>
+                    Remote Only
+                </button>
+                <button class="cp-btn cp-btn-secondary flex-1 sm:flex-none justify-center !py-2 !px-4 text-xs sm:!text-[11px] !rounded-full group">
+                    <span class="material-symbols-outlined text-[16px] sm:text-[18px] mr-1.5 opacity-60 group-hover:opacity-100 group-hover:text-primary transition-all">work_history</span>
+                    Full-time
+                </button>
+                <button class="cp-btn cp-btn-secondary flex-1 sm:flex-none justify-center !py-2 !px-4 text-xs sm:!text-[11px] !rounded-full group">
+                    <span class="material-symbols-outlined text-[16px] sm:text-[18px] mr-1.5 opacity-60 group-hover:opacity-100 group-hover:text-primary transition-all">attach_money</span>
+                    $100k+ Salary
+                </button>
+            </div>
+
+            <div class="relative group w-full sm:w-auto sm:min-w-[180px]">
+                <span class="material-symbols-outlined absolute left-3 md:left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-base md:text-lg">sort</span>
+                <select id="sort-select"
+                        name="SortColumn"
+                        class="cp-input w-full !pl-10 md:!pl-12 !py-2 text-sm sm:!text-xs !bg-surface-container/50 !rounded-full appearance-none pr-10 cursor-pointer transition-all border-none ring-1 ring-outline-variant/30 focus:ring-primary"
+                        hx-get="/Job"
+                        hx-target="#jobs-results"
+                        hx-swap="innerHTML"
+                        hx-push-url="true"
+                        hx-indicator="#jobs-spinner"
+                        hx-trigger="change"
+                        hx-include="#job-search-input"
+                        style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.25em;">
+                    <option value="Id" selected="@(string.IsNullOrEmpty(sortCol) || sortCol == "Id" ? "selected" : null)">Sort by: Relevance</option>
+                    <option value="PostedDate" selected="@(sortCol == "PostedDate" ? "selected" : null)">Newest First</option>
+                    <option value="JobTitle" selected="@(sortCol == "JobTitle" ? "selected" : null)">Title A-Z</option>
+                    <option value="SalaryMin" selected="@(sortCol == "SalaryMin" ? "selected" : null)">High Salary First</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="jobs-results" class="relative min-h-[400px] md:min-h-[500px]">
+            <div id="jobs-spinner" class="absolute inset-0 bg-surface/40 backdrop-blur-sm z-50 hidden flex-col items-center justify-center gap-4 md:gap-6 rounded-2xl md:rounded-[2rem] transition-all duration-300">
+                <div class="w-12 h-12 md:w-16 md:h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin"></div>
+                <div class="text-center">
+                    <p class="font-headline-md text-lg md:text-xl text-on-surface">Curating Matches</p>
+                    <p class="text-[10px] md:text-xs font-bold text-outline uppercase tracking-widest mt-1">AI-powered search in progress</p>
+                </div>
+            </div>
+            @await Html.PartialAsync("_JobsGrid", (object)Model)
+        </div>
+    </div>
+</main>

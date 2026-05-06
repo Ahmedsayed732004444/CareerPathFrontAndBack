@@ -1,0 +1,197 @@
+@using CareerPathFinal.Contracts.Job
+@model CareerPathFinal.Abstractions.PaginatedList<ApplyJobResponse>
+@{
+    var job = ViewBag.Job as JobResponse;
+    ViewData["Title"] = $"Applicants — {job?.JobTitle}";
+    Layout = "_Layout";
+}
+
+@section Head {
+@* Using global Tailwind config from _Layout *@
+}
+
+<main class="cp-page">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-outline-variant/30 pb-8">
+            <div>
+                <h1 class="font-headline-xl text-on-background tracking-tight">@(job?.JobTitle ?? "Job Applicants")</h1>
+                <div class="flex flex-wrap items-center gap-4 mt-3 text-on-surface-variant">
+                    <div class="flex items-center gap-2 font-body-sm">
+                        <span class="material-symbols-outlined text-[18px]">location_on</span>
+                        <span>@(job?.Location ?? "Remote")</span>
+                    </div>
+                    <span class="text-outline-variant">|</span>
+                    <span class="cp-badge cp-badge-secondary">@(job?.JobType ?? "Position")</span>
+                </div>
+            </div>
+            <a href="@Url.Action("Details", "Job", new { id = job?.Id })" class="cp-btn cp-btn-secondary">
+                <span class="material-symbols-outlined mr-2">open_in_new</span>
+                View Listing
+            </a>
+        </div>
+
+        @if (Model == null || !Model.Items.Any())
+        {
+            <div class="cp-empty py-32">
+                <div class="w-24 h-24 bg-surface-container rounded-3xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-outline text-5xl">inbox</span>
+                </div>
+                <h2 class="cp-empty__title">No applicants yet</h2>
+                <p class="cp-empty__text">When candidates apply for this position, they'll appear here automatically.</p>
+            </div>
+        }
+        else
+        {
+            <!-- Stats Bento -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="cp-card border-l-4 border-l-primary h-32 flex flex-col justify-between">
+                    <div class="flex justify-between items-center">
+                        <span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Total Applicants</span>
+                        <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined text-[18px]">group</span>
+                        </div>
+                    </div>
+                    <div class="font-headline-lg text-on-surface">@Model.TotalPages</div>
+                </div>
+                
+                <div class="cp-card border-l-4 border-l-success h-32 flex flex-col justify-between">
+                    <div class="flex justify-between items-center">
+                        <span class="font-label-sm text-on-surface-variant uppercase tracking-widest">CVs Attached</span>
+                        <div class="w-8 h-8 rounded-full bg-success/10 flex items-center justify-center text-success">
+                            <span class="material-symbols-outlined text-[18px]">description</span>
+                        </div>
+                    </div>
+                    <div class="font-headline-lg text-success">@Model.Items.Count(a => !string.IsNullOrEmpty(a.CVPath))</div>
+                </div>
+
+                <div class="cp-card border-l-4 border-l-secondary h-32 flex flex-col justify-between">
+                    <div class="flex justify-between items-center">
+                        <span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Current Page</span>
+                        <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+                            <span class="material-symbols-outlined text-[18px]">pages</span>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="font-headline-lg text-on-surface">@Model.PageNumber</span>
+                        <span class="font-body-sm text-outline">of @Model.TotalPages</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="cp-card p-0 overflow-hidden">
+                <div class="px-8 py-6 border-b border-outline-variant/30">
+                    <h2 class="font-headline-md text-on-surface">Recent Applicants</h2>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="cp-table">
+                        <thead>
+                            <tr>
+                                <th class="pl-8">Candidate</th>
+                                <th>Contact Info</th>
+                                <th>Applied Date</th>
+                                <th>Notes</th>
+                                <th class="pr-8 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                    @foreach (var app in Model.Items)
+                    {
+                                <tr>
+                                    <td class="pl-8">
+                                        <div class="flex items-center gap-4">
+                                            @if (!string.IsNullOrEmpty(app.ApplicantImageUrl))
+                                            {
+                                                <img src="@app.ApplicantImageUrl" class="w-12 h-12 rounded-full border-2 border-surface-container-high object-cover shadow-sm" alt="@app.ApplicantName" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                                <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline" style="display: none;">
+                                                    <span class="material-symbols-outlined text-[20px]">person</span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline">
+                                                    <span class="material-symbols-outlined text-[20px]">person</span>
+                                                </div>
+                                            }
+                                            <div>
+                                                <div class="font-bold text-on-surface">@(string.IsNullOrWhiteSpace(app.ApplicantName) ? "Anonymous Candidate" : app.ApplicantName)</div>
+                                                <div class="font-body-sm text-outline font-mono">#@app.ApplicantionId.Substring(Math.Max(0, app.ApplicantionId.Length - 8))</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="flex flex-col gap-1">
+                                            @if (!string.IsNullOrWhiteSpace(app.ApplicantEmail))
+                                            {
+                                                <a href="mailto:@app.ApplicantEmail" class="flex items-center gap-2 font-body-sm text-outline hover:text-primary transition-colors">
+                                                    <span class="material-symbols-outlined text-[16px]">mail</span>
+                                                    @app.ApplicantEmail
+                                                </a>
+                                            }
+                                            <div class="flex items-center gap-2 font-body-sm text-outline">
+                                                <span class="material-symbols-outlined text-[16px]">call</span>
+                                                @(app.Phone ?? "—")
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="font-body-sm text-on-surface">@app.AppliedAt.ToString("MMM dd, yyyy")</div>
+                                        <div class="font-label-xs text-outline">@app.AppliedAt.ToString("t")</div>
+                                    </td>
+                                    <td>
+                                        <div class="max-w-[200px] truncate font-body-sm text-outline bg-surface-container/50 px-3 py-1 rounded-full border border-outline-variant/30" title="@app.Notes">
+                                            @(string.IsNullOrWhiteSpace(app.Notes) ? "No notes" : app.Notes)
+                                        </div>
+                                    </td>
+                                    <td class="pr-8 text-right">
+                                        <div class="flex items-center justify-end gap-2">
+                                            @if (!string.IsNullOrEmpty(app.CVPath))
+                                            {
+                                                <a href="@app.CVPath" target="_blank" class="cp-btn cp-btn-secondary cp-btn-icon cp-btn-sm text-success" title="View CV">
+                                                    <span class="material-symbols-outlined">description</span>
+                                                </a>
+                                            }
+                                            @if (!string.IsNullOrWhiteSpace(app.ApplicantionId))
+                                            {
+                                                <a asp-controller="Account" asp-action="Profile" asp-route-userId="@app.ApplicantionId" class="cp-btn cp-btn-secondary cp-btn-icon cp-btn-sm text-primary" title="View Profile">
+                                                    <span class="material-symbols-outlined">visibility</span>
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                    }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (Model.TotalPages > 1)
+                {
+                    <div class="px-8 py-6 border-t border-outline-variant/30 flex items-center justify-between">
+                        <span class="font-body-sm text-outline">Page @Model.PageNumber of @Model.TotalPages</span>
+                        <div class="flex items-center gap-2">
+                            @if (Model.HasPreviousPage)
+                            {
+                                <a asp-action="Applicants" asp-route-id="@job?.Id" asp-route-pageNumber="@(Model.PageNumber - 1)" class="cp-btn cp-btn-secondary cp-btn-sm">Previous</a>
+                            }
+                            else
+                            {
+                                <button class="cp-btn cp-btn-secondary cp-btn-sm" disabled>Previous</button>
+                            }
+
+                            @if (Model.HasNextPage)
+                            {
+                                <a asp-action="Applicants" asp-route-id="@job?.Id" asp-route-pageNumber="@(Model.PageNumber + 1)" class="cp-btn cp-btn-secondary cp-btn-sm">Next</a>
+                            }
+                            else
+                            {
+                                <button class="cp-btn cp-btn-secondary cp-btn-sm" disabled>Next</button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</main>

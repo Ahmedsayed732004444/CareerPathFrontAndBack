@@ -1,0 +1,44 @@
+/* ================================================================
+   MODALS COMPONENTS
+   ================================================================ */
+
+.cp-overlay,
+.cp-admin-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--cp-overlay-bg);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.cp-overlay.open,
+.cp-admin-overlay.open {
+    display: flex;
+}
+
+.cp-modal,
+.cp-admin-modal {
+    background: var(--cp-surface);
+    padding: var(--cp-space-8);
+    border-radius: var(--cp-radius-xl);
+    width: 100%;
+    max-width: 560px;
+    border: 1px solid var(--cp-border);
+    box-shadow: var(--cp-shadow-xl);
+    animation: cp-scale-in 0.2s ease both;
+}
+
+@keyframes cp-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

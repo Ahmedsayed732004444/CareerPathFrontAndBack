@@ -1,0 +1,117 @@
+@model CareerPathFinal.Contracts.Authentication.ResendConfirmationEmailRequest
+@{
+    ViewData["Title"] = "Resend Confirmation";
+    Layout = "_AuthLayout";
+    ViewData["AuthVisualTitle"] = "The precision of AI, the trajectory of your dreams.";
+    ViewData["AuthVisualDesc"] = "Our pathfinding algorithms ensure you are never more than a few clicks away from your next professional breakthrough.";
+}
+
+<div style="width:100%;max-width:420px;text-align:center;">
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--cp-primary-muted);display:flex;align-items:center;justify-content:center;margin:0 auto var(--cp-space-6);">
+        <span class="material-symbols-outlined" style="font-size:40px;color:var(--cp-primary);font-variation-settings:'FILL' 1;">mail</span>
+    </div>
+
+    <h2 style="font-family:var(--cp-font-tight);font-size:1.75rem;font-weight:var(--cp-font-weight-bold);color:var(--cp-ink);margin:0 0 var(--cp-space-2);letter-spacing:var(--cp-letter-spacing-tight);">Check Your Inbox</h2>
+    <p style="font-family:var(--cp-font-sans);font-size:1rem;color:var(--cp-muted);margin:0 0 var(--cp-space-4);line-height:var(--cp-line-height-relaxed);">
+        We've sent a verification link to your registered email address. Please click the link to confirm your account.
+    </p>
+    <div style="display:inline-block;padding:var(--cp-space-2) var(--cp-space-4);background:var(--cp-primary-muted);border-radius:var(--cp-radius-lg);margin-bottom:var(--cp-space-6);">
+        <span style="font-size:0.75rem;font-weight:var(--cp-font-weight-semibold);color:var(--cp-primary);">Note: The link will expire in 24 hours</span>
+    </div>
+
+    <form id="ajaxResendForm" method="post" action="/Auth/ResendConfirmation" style="text-align:left;">
+        @Html.AntiForgeryToken()
+        <div class="cp-form-group">
+            <label class="cp-label" for="email">Email Address</label>
+            <input id="email" name="Email" value="@Model?.Email" class="cp-input" placeholder="Enter your email" type="email" required autocomplete="email" />
+        </div>
+        <button id="resendBtn" type="submit" class="cp-btn cp-btn--primary cp-btn--lg cp-btn--full">
+            <span class="material-symbols-outlined">send</span>
+            <span id="resendBtnText">Resend Email</span>
+        </button>
+    </form>
+
+    <div id="successMessage" class="cp-alert cp-alert--success" style="display:none;margin-top:var(--cp-space-5);text-align:left;">
+        <span class="material-symbols-outlined">check_circle</span>
+        <span>Confirmation email sent! Please check your spam folder if you don't see it in a few minutes.</span>
+    </div>
+
+    <div id="errorMessage" class="cp-alert cp-alert--error" style="display:none;margin-top:var(--cp-space-5);text-align:left;">
+        <span class="material-symbols-outlined">error</span>
+        <span>Failed to send email. Wait 60 seconds before requesting another email.</span>
+    </div>
+
+    <p style="margin-top:var(--cp-space-8);color:var(--cp-muted);font-size:0.875rem;">
+        <a asp-action="Login" asp-controller="Auth" style="display:inline-flex;align-items:center;gap:var(--cp-space-2);color:var(--cp-primary);text-decoration:none;font-weight:var(--cp-font-weight-semibold);">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Back to Login
+        </a>
+    </p>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('ajaxResendForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const btn = document.getElementById('resendBtn');
+            const btnText = document.getElementById('resendBtnText');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            const emailInput = document.getElementById('email');
+
+            if (!emailInput.value || !/^[^\s\x40]+\x40[^\s\x40]+\.[^\s\x40]+$/.test(emailInput.value.trim())) {
+                emailInput.classList.add('is-invalid');
+                return;
+            }
+            emailInput.classList.remove('is-invalid');
+
+            btn.disabled = true;
+            btnText.textContent = 'Sending...';
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (response.ok) {
+                    successMsg.style.display = 'flex';
+                    
+                    let timeLeft = 60;
+                    btnText.textContent = 'Resend in ' + timeLeft + 's...';
+                    btn.style.opacity = '0.7';
+                    btn.style.cursor = 'not-allowed';
+                    
+                    const interval = setInterval(() => {
+                        timeLeft--;
+                        if (timeLeft <= 0) {
+                            clearInterval(interval);
+                            btn.disabled = false;
+                            btn.style.opacity = '';
+                            btn.style.cursor = '';
+                            btnText.textContent = 'Resend Email';
+                        } else {
+                            btnText.textContent = 'Resend in ' + timeLeft + 's...';
+                        }
+                    }, 1000);
+                } else {
+                    btn.disabled = false;
+                    btnText.textContent = 'Resend Email';
+                    errorMsg.style.display = 'flex';
+                }
+            } catch (err) {
+                btn.disabled = false;
+                btnText.textContent = 'Resend Email';
+                errorMsg.style.display = 'flex';
+            }
+        });
+    </script>
+}

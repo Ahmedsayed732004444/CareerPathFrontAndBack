@@ -1,0 +1,95 @@
+@{
+    ViewData["Title"] = "Roles";
+    Layout = "_Layout";
+}
+
+@section Head {
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+}
+
+<main class="cp-page">
+    <!-- Page Header & Actions -->
+    <div class="cp-page-header">
+        <div>
+            <h1 class="font-headline-xl text-on-surface">Roles</h1>
+            <p class="font-body-md text-on-surface-variant mt-2 max-w-2xl">Manage platform access, roles, and status for all registered professionals and companies.</p>
+        </div>
+        <div class="flex gap-3">
+            <a asp-action="Create" asp-controller="Role" class="cp-btn cp-btn-primary">
+                <span class="material-symbols-outlined">add</span>
+                Add Role
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cp-alert cp-alert-success mb-6">
+            <span class="material-symbols-outlined mr-3 text-success">check_circle</span>
+            <span class="font-bold">@TempData["Success"]</span>
+        </div>
+    }
+
+    <!-- Standardized Data Table Card -->
+    <div class="cp-card cp-glass overflow-hidden relative">
+        <div class="overflow-x-auto">
+            <table class="cp-table w-full">
+                <thead>
+                    <tr class="cp-table__head">
+                        <th class="p-4 pl-6">Role Name</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4 text-right pr-6">Quick Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant/20">
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="3" class="p-8 text-center text-on-surface-variant">
+                                <span class="material-symbols-outlined text-4xl block mb-2 opacity-50">vpn_key</span>
+                                No roles found.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var role in Model)
+                        {
+                            <tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+                                <td class="p-4 pl-6">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold shadow-sm shrink-0">
+                                            <span class="material-symbols-outlined text-sm">key</span>
+                                        </div>
+                                        <div>
+                                            <a asp-action="Details" asp-route-id="@role.Id" class="font-semibold text-primary hover:underline">@role.Name</a>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-2 h-2 rounded-full @(role.IsDeleted ? "bg-error" : "bg-success") shadow-[0_0_8px_rgba(0,0,0,0.1)]"></div>
+                                        <span class="font-label-sm text-label-sm text-on-surface-variant">@(role.IsDeleted ? "Disabled" : "Active")</span>
+                                    </div>
+                                </td>
+                                <td class="p-4 pr-6 text-right">
+                                    <div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <a asp-action="Edit" asp-route-id="@role.Id" class="p-2 text-outline hover:text-primary transition-colors rounded-full hover:bg-surface-container" title="Edit">
+                                            <span class="material-symbols-outlined text-[20px]">edit</span>
+                                        </a>
+                                        <form asp-action="ToggleStatus" asp-route-id="@role.Id" method="post" style="display:inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="p-2 text-outline hover:text-error transition-colors rounded-full hover:bg-error-container" title="@(role.IsDeleted ? "Enable" : "Disable")">
+                                                <span class="material-symbols-outlined text-[20px]">@(role.IsDeleted ? "check_circle" : "block")</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>l>

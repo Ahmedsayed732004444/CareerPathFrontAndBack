@@ -1,0 +1,17 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="cp-empty" style="margin-top: var(--cp-space-10);">
+    <span class="cp-empty__icon">&#x1F4A5;</span>
+    <h2 class="cp-empty__title">Something went wrong</h2>
+    <p class="cp-empty__text">An error occurred while processing your request. Please try again later or contact support if the problem persists.</p>
+    @if (Model.ShowRequestId)
+    {
+        <div style="background: var(--cp-surface-2); padding: var(--cp-space-3) var(--cp-space-4); border-radius: var(--cp-radius); font-family: var(--cp-font-mono); font-size: 0.75rem; color: var(--cp-muted); margin-bottom: var(--cp-space-4);">
+            Request ID: @Model.RequestId
+        </div>
+    }
+    <a href="/" class="cp-btn cp-btn--primary">Back to Home</a>
+</div>

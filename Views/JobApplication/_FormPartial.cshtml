@@ -1,0 +1,59 @@
+@model dynamic
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+    <div class="space-y-2">
+        <label class="cp-label block" for="JobTitle">Job Title <span class="text-error">*</span></label>
+        <input class="cp-input w-full" id="JobTitle" name="JobTitle" placeholder="e.g. Senior UX Designer" required="" type="text" value="@Model?.JobTitle"/>
+    </div>
+    <div class="space-y-2">
+        <label class="cp-label block" for="CompanyName">Company Name <span class="text-error">*</span></label>
+        <input class="cp-input w-full" id="CompanyName" name="CompanyName" placeholder="e.g. TechCorp Solutions" required="" type="text" value="@Model?.CompanyName"/>
+    </div>
+    
+    <div class="space-y-2">
+        <label class="cp-label block" for="Status">Status</label>
+        <div class="relative">
+            <select class="cp-input w-full appearance-none pr-10 cursor-pointer" id="Status" name="Status">
+                @foreach (var s in Enum.GetValues<CareerPathFinal.Entities.ApplicationStatus>())
+                {
+                    if (Model != null && Model.Status == s)
+                    {
+                        <option value="@s" selected class="bg-surface">@s</option>
+                    }
+                    else
+                    {
+                        <option value="@s" class="bg-surface">@s</option>
+                    }
+                }
+            </select>
+            <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+        </div>
+    </div>
+    <div class="space-y-2">
+        <label class="cp-label block" for="ApplicationDate">Application Date</label>
+        @{
+            string formattedDate = "";
+            if (Model != null && Model.ApplicationDate != null)
+            {
+                DateTime d = (DateTime)Model.ApplicationDate;
+                if (d != default(DateTime))
+                {
+                    formattedDate = d.ToString("yyyy-MM-dd");
+                }
+            }
+        }
+        <input class="cp-input w-full" id="ApplicationDate" name="ApplicationDate" type="date" value="@formattedDate"/>
+    </div>
+    
+    <div class="md:col-span-2 space-y-2">
+        <label class="cp-label block" for="ApplicationSource">Source</label>
+        <div class="relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">link</span>
+            <input class="cp-input w-full pl-12" id="ApplicationSource" name="ApplicationSource" placeholder="e.g. LinkedIn, Referral, Company Site" type="text" value="@Model?.ApplicationSource"/>
+        </div>
+    </div>
+    <div class="md:col-span-2 space-y-2">
+        <label class="cp-label block" for="Notes">Notes</label>
+        <textarea class="cp-input w-full resize-y min-h-[120px]" id="Notes" name="Notes" placeholder="Mention key requirements, referral details, or follow-up strategy..." rows="4">@Model?.Notes</textarea>
+    </div>
+</div>

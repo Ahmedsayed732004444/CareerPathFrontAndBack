@@ -1,0 +1,47 @@
+/* ================================================================
+   BADGES COMPONENTS
+   ================================================================ */
+
+.cp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--cp-radius-full);
+    font-family: var(--cp-font-tight);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: none;
+    white-space: nowrap;
+}
+
+.cp-badge-primary, .cp-badge--info {
+    background: var(--cp-primary-muted);
+    color: var(--cp-primary);
+}
+
+.cp-badge-success, .cp-badge--success {
+    background: var(--cp-success-muted);
+    color: var(--cp-success);
+}
+
+.cp-badge-warning, .cp-badge--warning {
+    background: var(--cp-warning-muted);
+    color: var(--cp-warning);
+}
+
+.cp-badge-danger, .cp-badge--danger {
+    background: var(--cp-danger-muted);
+    color: var(--cp-danger);
+}
+
+.cp-badge-purple {
+    background: var(--cp-purple-muted);
+    color: var(--cp-purple);
+}
+
+.cp-badge-muted, .cp-badge--neutral {
+    background: var(--cp-surface-3);
+    color: var(--cp-muted);
+}

@@ -1,0 +1,81 @@
+@model CareerPathFinal.Contracts.Users.CreateUserRequest
+@{
+    ViewData["Title"] = "Create User";
+    var allRoles = ViewBag.AllRoles as IEnumerable<CareerPathFinal.Contracts.Roles.RoleResponse> ?? Enumerable.Empty<CareerPathFinal.Contracts.Roles.RoleResponse>();
+}
+
+<main class="cp-page">
+    <div class="max-w-3xl mx-auto">
+        <div class="mb-8 flex items-center gap-4">
+            <a href="/User/Index" class="cp-btn cp-btn-secondary cp-btn-icon">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="font-headline-xl text-on-background">Create User</h1>
+                <p class="font-body-md text-on-surface-variant mt-1">Add a new professional to the platform</p>
+            </div>
+        </div>
+
+        <div class="cp-card cp-glass p-8">
+            <form asp-action="Create" method="post" class="space-y-6">
+                @Html.AntiForgeryToken()
+                
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                {
+                    <div class="cp-alert cp-alert-error mb-6">
+                        <span class="material-symbols-outlined mr-3">error</span>
+                        <div asp-validation-summary="ModelOnly"></div>
+                    </div>
+                }
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="cp-form-group">
+                        <label asp-for="FirstName" class="cp-label">First Name</label>
+                        <input asp-for="FirstName" class="cp-input" placeholder="e.g. Jane" />
+                        <span asp-validation-for="FirstName" class="cp-form-error"></span>
+                    </div>
+                    <div class="cp-form-group">
+                        <label asp-for="LastName" class="cp-label">Last Name</label>
+                        <input asp-for="LastName" class="cp-input" placeholder="e.g. Doe" />
+                        <span asp-validation-for="LastName" class="cp-form-error"></span>
+                    </div>
+                    <div class="md:col-span-2 cp-form-group">
+                        <label asp-for="Email" class="cp-label">Email Address</label>
+                        <input asp-for="Email" class="cp-input" type="email" placeholder="jane.doe@example.com" />
+                        <span asp-validation-for="Email" class="cp-form-error"></span>
+                    </div>
+                    <div class="md:col-span-2 cp-form-group">
+                        <label asp-for="Password" class="cp-label">Password</label>
+                        <input asp-for="Password" class="cp-input" type="password" placeholder="••••••••" />
+                        <span asp-validation-for="Password" class="cp-form-error"></span>
+                    </div>
+                    
+                    <div class="md:col-span-2 cp-form-group">
+                        <label class="cp-label mb-4 block">Assign Roles</label>
+                        <div class="cp-card bg-surface-container/30 border-outline-variant/30 p-4 grid grid-cols-1 md:grid-cols-2 gap-3 max-h-60 overflow-y-auto">
+                            @foreach (var role in allRoles)
+                            {
+                                <label class="flex items-center gap-3 p-3 rounded-xl hover:bg-surface-container cursor-pointer transition-colors border border-transparent hover:border-outline-variant/30">
+                                    <input type="checkbox" name="Roles" value="@role.Name" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary" />
+                                    <span class="font-body-md text-on-surface">@role.Name</span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-8 border-t border-outline-variant/20 mt-8">
+                    <button type="submit" class="cp-btn cp-btn-primary flex-1">
+                        <span class="material-symbols-outlined mr-2">person_add</span>
+                        Create User
+                    </button>
+                    <a asp-action="Index" class="cp-btn cp-btn-secondary px-8">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

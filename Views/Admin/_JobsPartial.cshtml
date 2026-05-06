@@ -1,0 +1,56 @@
+@model IEnumerable<JobResponse>
+
+<div class="cp-admin-table-card">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-2 text-muted font-label-sm text-[12px] uppercase tracking-wider border-b border-border">
+                    <th class="px-6 py-4 font-bold">Position Title</th>
+                    <th class="px-6 py-4 font-bold">Company</th>
+                    <th class="px-6 py-4 font-bold">Type</th>
+                    <th class="px-6 py-4 font-bold">Status</th>
+                    <th class="px-6 py-4 font-bold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+                @foreach (var job in Model) {
+                    <tr class="hover:bg-surface-2 transition-colors group">
+                        <td class="px-6 py-4">
+                            <div class="font-bold text-ink">@job.JobTitle</div>
+                            <div class="text-[12px] text-muted">Posted on @job.PostedDate.ToString("MMM dd, yyyy")</div>
+                        </td>
+                        <td class="px-6 py-4 text-on-surface-variant font-medium">@job.CompanyDetailes.Name</td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[12px] font-bold border border-secondary/10">@job.JobType</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full @(job.IsActive ? "bg-secondary" : "bg-outline")"></span>
+                                <span class="text-sm font-medium @(job.IsActive ? "text-secondary" : "text-muted")">@(job.IsActive ? "Active" : "Closed")</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex justify-end gap-2">
+                                <a asp-controller="Job" asp-action="Edit" asp-route-id="@job.Id" class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Edit">
+                                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                                </a>
+                                <form asp-controller="Job" asp-action="ToggleStatus" asp-route-id="@job.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Toggle Status">
+                                        <span class="material-symbols-outlined text-[18px]">@(job.IsActive ? "pause_circle" : "play_circle")</span>
+                                    </button>
+                                </form>
+                                <form asp-controller="Job" asp-action="Delete" asp-route-id="@job.Id" method="post" onsubmit="return confirm('Delete this job listing?')">
+                                    @Html.AntiForgeryToken()
+                                    <button class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-error-container/20 text-error transition-all" title="Delete">
+                                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

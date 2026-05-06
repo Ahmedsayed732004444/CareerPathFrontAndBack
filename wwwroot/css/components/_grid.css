@@ -1,0 +1,71 @@
+/* ================================================================
+   GRID COMPONENTS (Smart Auto-Fit System)
+   ================================================================ */
+
+/* ── PAGE STRUCTURE ─────────────────────────────────── */
+.cp-page {
+    width: 100%;
+    /* استخدام fluid padding عشان يقل على الموبايل ويزيد في الشاشات الكبيرة */
+    padding: clamp(var(--cp-space-4), 5vw, var(--cp-space-8)) clamp(var(--cp-space-3), 5vw, var(--cp-space-6));
+    max-width: 1280px;
+    margin: 0 auto;
+    animation: cp-fade-up 0.5s ease both;
+}
+
+.cp-page--full {
+    max-width: 100%;
+    padding: 0;
+}
+
+/* ── SMART GRID HELPERS (Auto-Fit + MinMax) ──────────────── */
+/* هذا الكود يغنيك عن كتابة Media Queries للـ Grid */
+.cp-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--cp-space-6);
+}
+
+.cp-grid-2 { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); 
+    gap: var(--cp-space-6); 
+}
+
+.cp-grid-3 { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); 
+    gap: var(--cp-space-6); 
+}
+
+.cp-grid-4 { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); 
+    gap: var(--cp-space-6); 
+}
+
+/* ── RESPONSIVE TABLES ────────────────────────────────── */
+.cp-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--cp-radius-lg);
+    border: 1px solid var(--cp-border);
+    -webkit-overflow-scrolling: touch; /* سكرول ناعم للموبايل */
+}
+
+.cp-table {
+    width: 100%;
+    min-width: 600px; /* ضمان عدم تكسر الجدول على الموبايل */
+    border-collapse: collapse;
+}
+
+/* ── ANIMATIONS ───────────────────────────────────── */
+@keyframes cp-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

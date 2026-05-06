@@ -1,0 +1,160 @@
+@model string
+@{
+    ViewData["Title"] = "Resume Analysis";
+}
+
+@await Html.PartialAsync("_TailwindConfig")
+
+@section Head {
+    @* Using global Tailwind config from _Layout *@
+}
+
+<main class="cp-page">
+    <header class="mb-12 relative">
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-primary/5 rounded-full blur-3xl -z-10"></div>
+        <h1 class="font-headline-xl text-on-background">Resume Analysis</h1>
+        <p class="font-body-lg text-on-surface-variant max-w-2xl mt-2">Precision insights to align your expertise with market demands.</p>
+    </header>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="cp-alert cp-alert-success mb-8">
+            <span class="material-symbols-outlined mr-3">check_circle</span>
+            <span class="font-semibold">@TempData["Success"]</span>
+        </div>
+    }
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <aside class="lg:col-span-3 space-y-6">
+            <div class="cp-card border-l-4 border-l-primary">
+                <span class="font-label-md text-primary uppercase mb-2 block">STATUS</span>
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 bg-success rounded-full shadow-[0_0_8px_var(--cp-success)]"></div>
+                    <span class="font-headline-md">Processed</span>
+                </div>
+            </div>
+
+            <div class="cp-card border-l-4 border-l-primary relative overflow-hidden">
+                <div class="absolute top-0 right-0 opacity-5">
+                    <span class="material-symbols-outlined text-8xl">insights</span>
+                </div>
+                <span class="font-label-md text-primary uppercase mb-2 block">SCORE</span>
+                <span class="text-7xl font-bold text-primary">84</span>
+                <div class="w-full bg-surface-container h-1.5 rounded-full mt-4 overflow-hidden">
+                    <div class="bg-primary h-full rounded-full" style="width:84%"></div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="lg:col-span-9">
+            <div class="cp-card cp-glass border-l-4 border-l-primary min-h-[520px] flex flex-col relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none group-hover:opacity-[0.07] transition-opacity">
+                    <svg width="200" height="200" viewBox="0 0 100 100">
+                        <polygon fill="currentColor" class="text-primary" points="50,0 100,100 0,100"></polygon>
+                    </svg>
+                </div>
+
+                <div class="p-8 md:p-12 flex-grow">
+                    @if (!string.IsNullOrWhiteSpace(Model))
+                    {
+                        <div class="analysis-body prose prose-indigo max-w-none prose-p:text-on-surface-variant prose-p:font-body-lg prose-h3:font-headline-md prose-h3:text-primary" id="analysis-content">
+                            @Html.Raw(Model)
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="cp-empty py-20">
+                            <div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-6">
+                                <span class="material-symbols-outlined text-5xl text-on-surface-variant">cloud_upload</span>
+                            </div>
+                            <h3 class="cp-empty__title">No CV Detected</h3>
+                            <p class="cp-empty__text">Upload your resume to receive a comprehensive AI-driven analysis.</p>
+                            <a asp-action="UploadCv" asp-controller="Resume" class="cp-btn cp-btn-primary mt-8">
+                                Upload CV Now
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                <div class="bg-surface-container/30 p-8 border-t border-outline-variant flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <div class="flex flex-wrap gap-4">
+                        <a asp-action="Match" asp-controller="Resume" class="cp-btn cp-btn-primary">
+                            <span class="material-symbols-outlined mr-2">work</span>
+                            Find Matching Jobs
+                        </a>
+                        <a asp-action="UploadCv" asp-controller="Resume" class="cp-btn cp-btn-secondary">
+                            <span class="material-symbols-outlined mr-2">refresh</span>
+                            Upload Another CV
+                        </a>
+                    </div>
+                    <a asp-action="Profile" asp-controller="Account" class="cp-btn cp-btn-ghost">
+                        <span class="material-symbols-outlined mr-2">arrow_back</span>
+                        Back to Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/resume.js" asp-append-version="true"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const body = document.querySelector('.analysis-body');
+            if (!body) return;
+
+            let text = body.innerText.trim();
+            if (!text) return;
+
+            // Section keywords to detect headings
+            const sectionPatterns = [
+                'Overall Rating', 'Summary', 'Strengths', 'Weaknesses',
+                'ATS Compatibility', 'ATS Compatibility Analysis',
+                'Formatting and Readability', 'Content and Impact',
+                'Grammar and Clarity', 'Recommendations', 'Conclusion',
+                'Score', 'Key Skills', 'Experience', 'Education'
+            ];
+
+            // Split by known section headings
+            const regex = new RegExp(
+                `(${sectionPatterns.map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')}):`,
+                'gi'
+            );
+
+            let html = text
+                // Convert section headings
+                .replace(regex, (match) => `\n§§§${match}\n`)
+                // Split by newlines
+                .split('\n');
+
+            let result = '';
+            let inList = false;
+
+            html.forEach(line => {
+                line = line.trim();
+                if (!line) {
+                    if (inList) { result += '</ul>'; inList = false; }
+                    return;
+                }
+
+                if (line.startsWith('§§§')) {
+                    if (inList) { result += '</ul>'; inList = false; }
+                    const heading = line.replace('§§§', '').replace(':', '').trim();
+                    result += `<h3>${heading}</h3>`;
+                } else if (line.startsWith('* ') || line.startsWith('- ')) {
+                    if (!inList) { result += '<ul>'; inList = true; }
+                    result += `<li>${line.substring(2)}</li>`;
+                } else {
+                    if (inList) { result += '</ul>'; inList = false; }
+                    // Inline bold for "Label: value" patterns within paragraphs
+                    const formatted = line.replace(/([A-Z][a-zA-Z\s]+):\s/g, '<strong>$1:</strong> ');
+                    result += `<p>${formatted}</p>`;
+                }
+            });
+
+            if (inList) result += '</ul>';
+            body.innerHTML = result;
+        });
+    </script>
+}

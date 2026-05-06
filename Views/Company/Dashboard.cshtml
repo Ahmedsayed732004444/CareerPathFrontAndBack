@@ -1,0 +1,160 @@
+@using CareerPathFinal.Contracts.Job
+@{
+    ViewData["Title"] = "Employer Dashboard";
+    Layout = "_Layout";
+    var jobs = ViewBag.Jobs as IEnumerable<JobResponse> ?? Enumerable.Empty<JobResponse>();
+}
+
+@* Using global Tailwind config from _Layout *@
+
+<main class="cp-page">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <h1 class="font-headline-xl text-on-background tracking-tight">Employer Dashboard</h1>
+                <p class="font-body-lg text-on-surface-variant mt-2">Manage your listings and review applicant activity.</p>
+            </div>
+            <a asp-controller="Job" asp-action="Create" asp-route-returnUrl="/Company/Dashboard" class="cp-btn cp-btn-primary">
+                <span class="material-symbols-outlined mr-2">add</span>
+                Post New Position
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="cp-card border-l-4 border-l-outline-variant flex flex-col justify-between h-40">
+                <div class="flex justify-between items-start">
+                    <span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Total Positions</span>
+                    <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+                        <span class="material-symbols-outlined">work</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-headline-xl text-on-surface">@(ViewBag.TotalJobs ?? 0)</div>
+                    <div class="font-label-xs text-outline mt-1">All time postings</div>
+                </div>
+            </div>
+
+            <div class="cp-card border-l-4 border-l-primary flex flex-col justify-between h-40">
+                <div class="flex justify-between items-start">
+                    <span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Active Listings</span>
+                    <span class="cp-badge cp-badge-success flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success animate-pulse"></span>
+                        Live
+                    </span>
+                </div>
+                <div>
+                    <div class="font-headline-xl text-primary">@(ViewBag.ActiveJobs ?? 0)</div>
+                    <div class="font-label-xs text-outline mt-1">Currently accepting applicants</div>
+                </div>
+            </div>
+
+            <div class="cp-card border-l-4 border-l-outline flex flex-col justify-between h-40">
+                <div class="flex justify-between items-start">
+                    <span class="font-label-sm text-on-surface-variant uppercase tracking-widest">Closed Roles</span>
+                    <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline">
+                        <span class="material-symbols-outlined">task_alt</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-headline-xl text-on-surface">@(ViewBag.ClosedJobs ?? 0)</div>
+                    <div class="font-label-xs text-outline mt-1">Successfully filled</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cp-card p-0 overflow-hidden">
+            <div class="px-8 py-6 border-b border-outline-variant/30 flex items-center justify-between">
+                <h2 class="font-headline-md text-on-surface">Recent Activity</h2>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
+                    <span class="font-label-sm text-outline uppercase tracking-wider">Live Updates</span>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+        @if (!jobs.Any())
+        {
+            <div class="cp-empty py-24">
+                <div class="w-20 h-20 bg-surface-container rounded-3xl flex items-center justify-center mb-6">
+                    <span class="material-symbols-outlined text-outline text-4xl">work_off</span>
+                </div>
+                <h3 class="cp-empty__title">No jobs posted yet</h3>
+                <p class="cp-empty__text max-w-xs mx-auto">Attract top talent by posting your first position today.</p>
+                <a asp-controller="Job" asp-action="Create" asp-route-returnUrl="/Company/Dashboard" class="cp-btn cp-btn-primary mt-8">
+                    Post First Job
+                </a>
+            </div>
+        }
+        else
+        {
+                    <table class="cp-table">
+                        <thead>
+                            <tr>
+                                <th class="pl-8">Position Title</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Posted Date</th>
+                                <th class="pr-8 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var job in jobs)
+                            {
+                                <tr class="hover:bg-surface-container/30 transition-colors">
+                                    <td class="pl-8">
+                                        <div class="font-bold text-on-surface">@job.JobTitle</div>
+                                        <div class="font-body-sm text-outline">@(job.Location ?? "Remote")</div>
+                                    </td>
+                                    <td>
+                                        <span class="cp-badge cp-badge-secondary">@job.JobType</span>
+                                    </td>
+                                    <td>
+                                        @if (job.IsActive)
+                                        {
+                                            <span class="cp-badge cp-badge-success flex items-center gap-2 w-fit">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="cp-badge cp-badge-neutral flex items-center gap-2 w-fit">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                                Closed
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="font-body-sm text-outline">
+                                        @job.PostedDate.ToString("MMM dd, yyyy")
+                                    </td>
+                                    <td class="pr-8 text-right">
+                                        <div class="flex items-center justify-end gap-2">
+                                            <a href="/Company/Applicants/@job.Id" class="cp-btn cp-btn-secondary cp-btn-icon cp-btn-sm" title="View Applicants">
+                                                <span class="material-symbols-outlined">group</span>
+                                            </a>
+                                            <a asp-controller="Job" asp-action="Edit" asp-route-id="@job.Id" class="cp-btn cp-btn-secondary cp-btn-icon cp-btn-sm" title="Edit">
+                                                <span class="material-symbols-outlined">edit</span>
+                                            </a>
+                                            <form asp-controller="Company" asp-action="ToggleStatus" asp-route-id="@job.Id" method="post" class="inline">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="cp-btn cp-btn-secondary cp-btn-icon cp-btn-sm" title="@(job.IsActive ? "Close Job" : "Open Job")">
+                                                    <span class="material-symbols-outlined">@(job.IsActive ? "pause_circle" : "play_circle")</span>
+                                                </button>
+                                            </form>
+                                            <form asp-controller="Company" asp-action="DeleteJob" asp-route-id="@job.Id" method="post" class="inline" onsubmit="return confirm('Are you sure you want to delete this job?')">
+                                                @Html.AntiForgeryToken()
+                                                <button type="submit" class="cp-btn cp-btn-ghost cp-btn-icon cp-btn-sm text-error" title="Delete">
+                                                    <span class="material-symbols-outlined">delete</span>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+    </div>
+</main>

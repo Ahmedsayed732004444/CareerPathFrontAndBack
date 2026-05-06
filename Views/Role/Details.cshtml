@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<main class="cp-page">
+    <div class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+            <a href="/Role/Index" class="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-all active:scale-95 border border-outline-variant/30 shadow-sm">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="font-headline-xl text-on-background tracking-tight flex items-center gap-3">
+                    <span class="material-symbols-outlined text-4xl text-primary">admin_panel_settings</span> 
+                    @Model.Name
+                </h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            @if(Model.IsDeleted) {
+                <span class="cp-badge cp-badge-error px-4 py-1.5 font-bold uppercase tracking-widest text-[10px]">Disabled</span>
+            } else {
+                <span class="cp-badge cp-badge-success px-4 py-1.5 font-bold uppercase tracking-widest text-[10px]">Active</span>
+            }
+        </div>
+    </div>
+
+    <div class="cp-card cp-glass p-10 border-outline-variant/30 max-w-4xl">
+        <h3 class="font-label-sm text-outline uppercase tracking-widest mb-8 font-bold flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">verified_user</span>
+            Role Permissions
+        </h3>
+        
+        @if (!Model.Permissions.Any())
+        {
+            <div class="cp-empty py-16 bg-surface-container/20 rounded-3xl border border-outline-variant/20 border-dashed">
+                <span class="material-symbols-outlined text-4xl mb-4 opacity-30">lock_reset</span>
+                <p class="cp-empty__text !mt-0 italic">No permissions assigned to this role.</p>
+            </div>
+        }
+        else
+        {
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                @foreach (var permission in Model.Permissions)
+                {
+                    <div class="flex items-center gap-3 p-4 bg-surface-container/30 rounded-2xl border border-outline-variant/20 group hover:border-primary/30 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-primary/40 group-hover:bg-primary transition-colors"></span>
+                        <span class="font-bold text-on-surface text-sm uppercase tracking-wide">@permission</span>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="flex flex-col sm:flex-row gap-4 pt-10 border-t border-outline-variant/20 mt-10">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="cp-btn cp-btn-primary px-10 py-4 shadow-lg shadow-primary/20">
+                <span class="material-symbols-outlined mr-2">edit</span> 
+                Modify Role
+            </a>
+            <a href="/Role/Index" class="cp-btn cp-btn-ghost border border-outline-variant/30 px-8 py-4">
+                Return to List
+            </a>
+        </div>
+    </div>
+</main>

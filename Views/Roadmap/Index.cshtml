@@ -1,0 +1,131 @@
+@model CareerPathFinal.Abstractions.PaginatedList<CareerPathFinal.Contracts.Roadmap.RoadmapResponse>
+@{
+    ViewData["Title"] = "My Roadmaps";
+}
+
+@section Head {
+    @* Using global Tailwind config from _Layout *@
+}
+
+<main class="cp-page">
+    <div class="mb-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <h1 class="font-headline-xl text-on-background">Professional Roadmaps</h1>
+                <p class="font-body-lg text-on-surface-variant/80 mt-2 max-w-xl">Track your progress, explore new career paths, and bridge your skill gaps with AI-driven guidance.</p>
+            </div>
+
+            <div class="flex bg-surface-container/30 p-1 rounded-full border border-outline-variant/30">
+                <a asp-action="Index"
+                   class="px-6 py-2 text-sm font-semibold rounded-full shadow-sm transition-all bg-surface text-primary">
+                    All Roadmaps
+                </a>
+                <a asp-action="Saved"
+                   class="px-6 py-2 text-sm font-semibold rounded-full shadow-sm transition-all text-on-surface-variant hover:bg-surface hover:text-on-surface">
+                    Saved
+                </a>
+            </div>
+        </div>
+    </div>
+
+        @if (Model == null || !Model.Items.Any())
+        {
+            <div class="cp-empty">
+                <div class="w-24 h-24 rounded-full bg-surface-container/50 flex items-center justify-center mb-6">
+                    <span class="material-symbols-outlined text-5xl text-outline">map_search</span>
+                </div>
+                <h3 class="cp-empty__title">No Roadmaps Found</h3>
+                <p class="cp-empty__text">You haven't generated or saved any career roadmaps yet. Start by identifying your goal or assessing your skills.</p>
+            </div>
+        }
+        else
+        {
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach (var r in Model.Items)
+                {
+                    <div class="cp-card border-l-4 border-l-primary group relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity -z-0"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-6">
+                                <div>
+                                    <span class="text-[10px] font-space-grotesk font-bold tracking-widest uppercase text-primary block mb-1">IDENTIFIER</span>
+                                    <h3 class="text-[24px] leading-[1.3] font-space-grotesk font-semibold text-on-surface group-hover:text-primary transition-colors">Roadmap #@r.Id</h3>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <form asp-action="ToggleStatus" asp-route-id="@r.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-all active:scale-90" title="Save Roadmap" type="submit">
+                                            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 mb-8">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-on-surface-variant text-lg">calendar_today</span>
+                                    <div>
+                                        <p class="font-label-md text-[10px] text-on-surface-variant leading-none mb-1">CREATED ON</p>
+                                        <p class="text-sm font-semibold text-on-surface">@r.CreatedAt.ToString("MMM dd, yyyy")</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-on-surface-variant text-lg">timeline</span>
+                                    <div>
+                                        <p class="font-label-md text-[10px] text-on-surface-variant leading-none mb-1">STAGES</p>
+                                        <div class="flex gap-1 mt-1">
+                                            <div class="w-8 h-1.5 rounded-full bg-success"></div>
+                                            <div class="w-8 h-1.5 rounded-full bg-success"></div>
+                                            <div class="w-8 h-1.5 rounded-full bg-surface-container"></div>
+                                            <div class="w-8 h-1.5 rounded-full bg-surface-container"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <a class="cp-btn cp-btn-secondary w-full"
+                                   asp-action="Details" asp-route-id="@r.Id">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (Model.TotalPages > 1)
+            {
+                <div class="mt-16 flex items-center justify-center border-t border-outline-variant pt-8">
+                    <div class="flex items-center gap-2">
+                        <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber - 1)"
+                           class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all @(Model.HasPreviousPage ? "" : "opacity-40 pointer-events-none")"
+                           aria-label="Previous page">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </a>
+
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <a asp-action="Index" asp-route-pageNumber="@i"
+                               class="w-10 h-10 flex items-center justify-center rounded-lg font-space-grotesk font-bold text-sm transition-all @(Model.PageNumber == i ? "bg-primary text-on-primary border border-primary" : "border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary")"
+                               aria-label="Page @i">
+                                @i
+                            </a>
+                        }
+
+                        <a asp-action="Index" asp-route-pageNumber="@(Model.PageNumber + 1)"
+                           class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-all @(Model.HasNextPage ? "" : "opacity-40 pointer-events-none")"
+                           aria-label="Next page">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</main>
+
+@section Scripts {
+    <script src="~/js/roadmap.js" asp-append-version="true"></script>
+}

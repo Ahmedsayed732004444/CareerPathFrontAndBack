@@ -1,0 +1,49 @@
+/* ================================================================
+   TABLES COMPONENTS
+   ================================================================ */
+
+.cp-table-wrapper {
+    overflow-x: auto;
+    border-radius: var(--cp-radius-lg);
+    border: 1px solid var(--cp-border);
+}
+
+.cp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.cp-table th {
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--cp-muted-2);
+    border-bottom: 1px solid var(--cp-border);
+    background: var(--cp-surface-2);
+    white-space: nowrap;
+    transition: background-color var(--cp-theme-transition);
+}
+
+.cp-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--cp-border);
+    color: var(--cp-ink);
+    vertical-align: middle;
+    transition: background-color var(--cp-theme-transition);
+}
+
+.cp-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cp-table tbody tr:hover td {
+    background: var(--cp-surface-2);
+}
+
+.cp-table--striped tbody tr:nth-child(odd) td {
+    background: var(--cp-surface);
+}

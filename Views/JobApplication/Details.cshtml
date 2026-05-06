@@ -1,0 +1,154 @@
+@model CareerPathFinal.Contracts.JobApplication.JobApplicationRespons
+@{
+    ViewData["Title"] = "Application Details";
+    
+    string badgeBgClass = "";
+    string badgeTextClass = "";
+    string dotClass = "";
+    string borderClass = "";
+
+    switch (Model.Status)
+    {
+        case CareerPathFinal.Entities.ApplicationStatus.Applied:
+            badgeBgClass = "bg-surface-container";
+            badgeTextClass = "text-on-surface-variant";
+            borderClass = "border-outline-variant/30";
+            dotClass = "bg-outline";
+            break;
+        case CareerPathFinal.Entities.ApplicationStatus.Interviewed:
+            badgeBgClass = "bg-primary/10";
+            badgeTextClass = "text-primary";
+            borderClass = "border-primary/20";
+            dotClass = "bg-primary animate-pulse";
+            break;
+        case CareerPathFinal.Entities.ApplicationStatus.Offered:
+        case CareerPathFinal.Entities.ApplicationStatus.Accepted:
+            badgeBgClass = "bg-secondary/10";
+            badgeTextClass = "text-secondary";
+            borderClass = "border-secondary/20";
+            dotClass = "bg-secondary animate-pulse";
+            break;
+        case CareerPathFinal.Entities.ApplicationStatus.Rejected:
+            badgeBgClass = "bg-error/10";
+            badgeTextClass = "text-error";
+            borderClass = "border-error/20";
+            dotClass = "bg-error";
+            break;
+        default:
+            badgeBgClass = "bg-surface-container";
+            badgeTextClass = "text-on-surface-variant";
+            borderClass = "border-outline-variant/30";
+            dotClass = "bg-outline";
+            break;
+    }
+}
+
+<main class="cp-page">
+    <div class="max-w-7xl mx-auto pb-24">
+        <!-- Decorative Background -->
+        <div class="fixed -top-[10%] -right-[5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+        <div class="fixed top-1/2 -left-[10%] w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+        <!-- Header Section -->
+        <header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div class="flex items-center gap-6">
+                <a href="javascript:void(0)" onclick="if(document.referrer && document.referrer.includes(window.location.hostname)){history.back();}else{window.location.href='/JobApplication/Index';}" 
+                   class="cp-btn cp-btn-secondary !w-14 !h-14 !p-0 !rounded-[1.25rem] shadow-lg shadow-surface-container/20 group">
+                    <span class="material-symbols-outlined text-2xl group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                </a>
+                <div>
+                    <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-2">
+                        <span class="w-6 h-[2px] bg-primary"></span>
+                        Application Details
+                    </div>
+                    <h1 class="font-headline-xl text-4xl text-on-surface tracking-tight leading-tight">@Model.JobTitle</h1>
+                    <p class="font-bold text-sm text-on-surface-variant flex items-center gap-2 mt-3 opacity-80">
+                        <span class="material-symbols-outlined text-lg">corporate_fare</span>
+                        @Model.CompanyName
+                    </p>
+                </div>
+            </div>
+            <div>
+                <div class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest @badgeBgClass @badgeTextClass border @borderClass shadow-sm">
+                    <div class="w-2 h-2 rounded-full @dotClass mr-2"></div>
+                    @Model.Status
+                </div>
+            </div>
+        </header>
+
+        <!-- Two-Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left Column: Main Content -->
+            <div class="lg:col-span-8">
+                @await Html.PartialAsync("_DetailsPartial", Model)
+            </div>
+
+            <!-- Right Column: Sidebar Actions -->
+            <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-8">
+                <!-- Actions Card -->
+                <div class="cp-card cp-glass p-8 border-t-4 border-t-outline-variant shadow-xl shadow-surface-container/10 relative overflow-hidden">
+                    <h3 class="text-[10px] font-bold text-outline uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                        <span class="w-4 h-px bg-outline-variant"></span>
+                        Management Tools
+                    </h3>
+                    <div class="space-y-4 relative z-10">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="cp-btn cp-btn-primary !w-full !py-4 !rounded-[1.25rem] flex items-center justify-center gap-3 shadow-lg shadow-primary/20 group">
+                            <span class="material-symbols-outlined text-xl group-hover:rotate-12 transition-transform">edit</span>
+                            Update Status
+                        </a>
+                        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Are you sure you want to withdraw this application?')">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="cp-btn cp-btn-secondary !w-full !py-4 !rounded-[1.25rem] flex items-center justify-center gap-3 border-error/30 text-error hover:bg-error/10 hover:border-error transition-all group">
+                                <span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">delete</span>
+                                Withdraw Application
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- AI Insights Placeholder -->
+                <div class="cp-card cp-glass p-8 border-l-4 border-l-primary hover:shadow-2xl transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary shadow-inner group-hover:scale-110 transition-transform duration-500">
+                            <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-on-surface text-lg tracking-tight">Pathfinder AI Insight</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed text-on-surface-variant font-medium opacity-80">
+                        Keep track of your application progress. Update your status to "Interviewing" when you hear back to unlock advanced interview prep features.
+                    </p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Career Assessments Multi-step Guide Hint -->
+        <div class="mt-20 pt-16 border-t border-outline-variant/20 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="space-y-4 relative group">
+                <span class="text-6xl font-black text-surface-container-high group-hover:text-primary/10 transition-colors duration-500 absolute -top-8 -left-4 -z-10">01</span>
+                <h4 class="font-bold text-lg text-on-surface flex items-center gap-3">
+                    <span class="material-symbols-outlined text-outline">analytics</span>
+                    Analyze Role
+                </h4>
+                <p class="text-sm text-on-surface-variant opacity-80 leading-relaxed">Break down job descriptions into core skill requirements.</p>
+            </div>
+            <div class="space-y-4 relative group">
+                <span class="text-6xl font-black text-surface-container-high group-hover:text-secondary/10 transition-colors duration-500 absolute -top-8 -left-4 -z-10">02</span>
+                <h4 class="font-bold text-lg text-on-surface flex items-center gap-3">
+                    <span class="material-symbols-outlined text-outline">description</span>
+                    Target Resume
+                </h4>
+                <p class="text-sm text-on-surface-variant opacity-80 leading-relaxed">Generate a tailored resume version for the specific company.</p>
+            </div>
+            <div class="space-y-4 relative group">
+                <span class="text-6xl font-black text-surface-container-high group-hover:text-primary/10 transition-colors duration-500 absolute -top-8 -left-4 -z-10">03</span>
+                <h4 class="font-bold text-lg text-on-surface flex items-center gap-3">
+                    <span class="material-symbols-outlined text-outline">forum</span>
+                    Master Interview
+                </h4>
+                <p class="text-sm text-on-surface-variant opacity-80 leading-relaxed">Simulate role-specific interviews with Pathfinder AI.</p>
+            </div>
+        </div>
+    </div>
+</main>

@@ -1,0 +1,257 @@
+@model CareerPathFinal.Contracts.Job.JobResponse
+
+<main class="cp-page">
+    <div class="max-w-7xl mx-auto pb-24">
+        <!-- Decorative Background -->
+        <div class="fixed -top-[10%] -right-[5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+        <div class="fixed top-1/2 -left-[10%] w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+
+        <div class="mb-10 flex items-center justify-between">
+            <a href="javascript:void(0)" onclick="if(document.referrer && document.referrer.includes(window.location.hostname)){history.back();}else{window.location.href='/Job/Index';}" 
+               class="cp-btn cp-btn-secondary !px-5 !py-2.5 !rounded-full group flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform">arrow_back</span> 
+                Back to Opportunities
+            </a>
+            <div class="flex items-center gap-3">
+                <button class="cp-btn cp-btn-secondary !p-2.5 !rounded-full group">
+                    <span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">share</span>
+                </button>
+                <button class="cp-btn cp-btn-secondary !p-2.5 !rounded-full group">
+                    <span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">report</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-8 space-y-10">
+                <section class="cp-card cp-glass p-10 md:p-14 border-l-4 border-l-primary relative overflow-hidden">
+                    <div class="absolute top-8 right-8">
+                        @if (Model.IsActive)
+                        {
+                            <span class="px-4 py-1.5 bg-secondary/10 text-secondary rounded-full text-[10px] font-bold uppercase tracking-widest border border-secondary/20 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span> 
+                                Active Now
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="px-4 py-1.5 bg-surface-container text-outline rounded-full text-[10px] font-bold uppercase tracking-widest border border-outline-variant/30">
+                                Position Closed
+                            </span>
+                        }
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-10 items-start md:items-center mb-14">
+                        <div class="w-32 h-32 min-w-[128px] min-h-[128px] rounded-[2.5rem] bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant/30 shadow-inner group p-1 transition-all hover:border-primary/50">
+                            @if (!string.IsNullOrEmpty(Model.CompanyDetailes.ProfilePictureUrl))
+                            {
+                                <img src="@Model.CompanyDetailes.ProfilePictureUrl" alt="@Model.CompanyDetailes.Name" class="w-full h-full object-cover rounded-[2.2rem] group-hover:scale-110 transition-transform duration-700" />
+                            }
+                            else
+                            {
+                                <span class="material-symbols-outlined text-6xl text-outline/30">domain</span>
+                            }
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-primary mb-3">
+                                <span class="w-8 h-[2px] bg-primary"></span>
+                                @(Model.JobType ?? "Full-time") Role
+                            </div>
+                            <h1 class="font-headline-lg text-4xl text-on-surface tracking-tight leading-[1.1] mb-4">@Model.JobTitle</h1>
+                            <div class="flex flex-wrap items-center gap-6">
+                                <p class="font-bold text-on-surface-variant flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm text-primary">corporate_fare</span>
+                                    </span>
+                                    @Model.CompanyDetailes.Name
+                                </p>
+                                <p class="font-bold text-on-surface-variant flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    </span>
+                                    @(Model.Location ?? "Remote")
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 mb-14">
+                        @if (Model.SalaryMin.HasValue)
+                        {
+                            <div class="flex items-center gap-3 bg-surface-container/50 px-6 py-3 rounded-2xl border border-outline-variant/20">
+                                <span class="material-symbols-outlined text-primary text-xl">payments</span>
+                                <div class="flex flex-col">
+                                    <span class="text-[9px] font-bold text-outline uppercase tracking-widest">Expected Salary</span>
+                                    <span class="text-on-surface font-bold text-sm">@Model.SalaryMin?.ToString("C0") - @Model.SalaryMax?.ToString("C0")</span>
+                                </div>
+                            </div>
+                        }
+                        @if (Model.DeadlineDate.HasValue && Model.DeadlineDate.Value < DateTime.Now.AddDays(7) && Model.DeadlineDate.Value > DateTime.Now)
+                        {
+                            <div class="flex items-center gap-3 bg-error/5 px-6 py-3 rounded-2xl border border-error/20">
+                                <span class="material-symbols-outlined text-error text-xl animate-bounce">alarm_on</span>
+                                <div class="flex flex-col">
+                                    <span class="text-[9px] font-bold text-error uppercase tracking-widest">Urgent Deadline</span>
+                                    <span class="text-error font-bold text-sm">Expires @Model.DeadlineDate.Value.ToString("dd MMM")</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="space-y-12">
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-outline mb-6 flex items-center gap-2">
+                                <span class="w-4 h-px bg-outline-variant"></span>
+                                Mission Overview
+                            </h2>
+                            <div class="font-body-lg text-lg text-on-surface-variant leading-relaxed whitespace-pre-line opacity-90">@Model.JobDescription</div>
+                        </div>
+                        
+                        @if (Model.JobRequirements?.Any() == true)
+                        {
+                            <div>
+                                <h2 class="text-xs font-bold uppercase tracking-widest text-outline mb-8 flex items-center gap-2">
+                                    <span class="w-4 h-px bg-outline-variant"></span>
+                                    Key Requirements
+                                </h2>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    @foreach (var req in Model.JobRequirements)
+                                    {
+                                        <div class="flex gap-4 p-5 rounded-[1.5rem] bg-surface-container/30 border border-outline-variant/10 hover:border-primary/20 hover:bg-surface-container/50 transition-all duration-300 group">
+                                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                                <span class="material-symbols-outlined text-primary text-lg">check</span>
+                                            </div>
+                                            <span class="font-medium text-sm text-on-surface-variant leading-relaxed py-1">@req</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </section>
+                
+                @if (User.Identity?.IsAuthenticated == true || User.HasClaim(CareerPathFinal.Abstractions.Consts.Permissions.Type, CareerPathFinal.Abstractions.Consts.Permissions.AddJobs))
+                {
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="cp-card cp-glass p-10 border-l-4 border-l-secondary hover:shadow-2xl transition-all duration-500 group relative overflow-hidden">
+                                <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-secondary/5 rounded-full blur-3xl group-hover:bg-secondary/10 transition-colors"></div>
+                                <div class="flex items-center gap-6 mb-8">
+                                    <div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary group-hover:scale-110 transition-transform duration-500 shadow-inner">
+                                        <span class="material-symbols-outlined text-4xl">psychology</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-on-surface text-xl tracking-tight">Interview Prep</h3>
+                                        <p class="text-[10px] text-secondary font-bold uppercase tracking-[0.2em] mt-1">AI Assistant</p>
+                                    </div>
+                                </div>
+                                <p class="text-on-surface-variant mb-10 text-sm leading-relaxed font-medium">Practice role-specific interview questions powered by our custom career AI model.</p>
+                                <a asp-controller="Interview" asp-action="Questions" asp-route-id="@Model.Id" class="cp-btn cp-btn-secondary !w-full !py-4 !rounded-2xl group/btn flex items-center justify-center gap-3">
+                                    Start Session
+                                    <span class="material-symbols-outlined text-xl group-hover/btn:translate-x-1 transition-transform">bolt</span>
+                                </a>
+                            </div>
+                        }
+                        
+                        @if (User.HasClaim(CareerPathFinal.Abstractions.Consts.Permissions.Type, CareerPathFinal.Abstractions.Consts.Permissions.AddJobs))
+                        {
+                            <div class="cp-card cp-glass p-10 border-l-4 border-l-primary hover:shadow-2xl transition-all duration-500 group relative overflow-hidden">
+                                <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors"></div>
+                                <div class="flex items-center gap-6 mb-8">
+                                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform duration-500 shadow-inner">
+                                        <span class="material-symbols-outlined text-4xl">quiz</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-on-surface text-xl tracking-tight">Prep Questions</h3>
+                                        <p class="text-[10px] text-primary font-bold uppercase tracking-[0.2em] mt-1">AI Generator</p>
+                                    </div>
+                                </div>
+                                <form asp-controller="Interview" asp-action="Generate" asp-route-id="@Model.Id" method="post" class="flex flex-col h-full">
+                                    @Html.AntiForgeryToken()
+                                    <p class="text-on-surface-variant mb-10 text-sm leading-relaxed font-medium">Generate custom practice questions based on this job description requirements.</p>
+                                    <button class="cp-btn cp-btn-primary !w-full !py-4 !rounded-2xl mt-auto group/btn flex items-center justify-center gap-3 shadow-lg shadow-primary/20" type="submit">
+                                        Generate Now
+                                        <span class="material-symbols-outlined text-xl group-hover/btn:rotate-12 transition-transform">auto_awesome</span>
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+            
+            <aside class="lg:col-span-4 space-y-8 lg:sticky lg:top-8">
+                <div class="cp-card cp-glass p-10 border-t-4 border-t-primary shadow-2xl shadow-primary/5">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        @if (Model.IApplied)
+                        {
+                            <div class="w-full flex items-center justify-center gap-3 bg-secondary/10 text-secondary border border-secondary/20 py-5 rounded-[2rem] font-bold text-sm mb-6 cursor-default">
+                                <span class="material-symbols-outlined">check_circle</span>
+                                <span>Application Launched</span>
+                            </div>
+                        }
+                        else if (Model.IsActive)
+                        {
+                            <a asp-action="Apply" asp-route-id="@Model.Id" class="cp-btn cp-btn-primary !w-full !py-5 !rounded-[2rem] mb-6 text-lg shadow-xl shadow-primary/30 flex items-center justify-center gap-3 group">
+                                Launch Application
+                                <span class="material-symbols-outlined text-xl group-hover:translate-x-1 transition-transform">rocket_launch</span>
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <a asp-action="Login" asp-controller="Auth" class="cp-btn cp-btn-secondary !w-full !py-5 !rounded-[2rem] mb-6 text-lg flex items-center justify-center gap-3">
+                            <span class="material-symbols-outlined text-xl">login</span> 
+                            Sign in to Apply
+                        </a>
+                    }
+                    
+                    <button class="cp-btn cp-btn-secondary !w-full !py-4 !rounded-[1.5rem] font-bold text-sm flex items-center justify-center gap-3 group">
+                        <span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">bookmark</span> 
+                        Save Opportunity
+                    </button>
+                    
+                    <div class="mt-10 pt-10 border-t border-outline-variant/20 space-y-6">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-[10px] font-bold text-outline uppercase tracking-widest">Live Since</span>
+                            <span class="text-on-surface font-bold">@Model.PostedDate.ToString("dd MMM yyyy")</span>
+                        </div>
+                        @if (Model.DeadlineDate.HasValue)
+                        {
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="text-[10px] font-bold text-outline uppercase tracking-widest">Expiration</span>
+                                <span class="text-error font-bold">@Model.DeadlineDate.Value.ToString("dd MMM yyyy")</span>
+                            </div>
+                        }
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-[10px] font-bold text-outline uppercase tracking-widest">Reference ID</span>
+                            <span class="text-on-surface-variant font-mono text-xs">#@(Model.Id.ToString().Substring(0, 8).ToUpper())</span>
+                        </div>
+                    </div>
+                </div>
+
+                @* Quick Info Card *@
+                <div class="cp-card bg-surface-container/30 border-none p-8 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 w-16 h-16 bg-primary/5 rounded-full"></div>
+                    <h4 class="font-bold text-on-surface mb-4 flex items-center gap-3 text-sm">
+                        <span class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-lg">tips_and_updates</span>
+                        </span>
+                        Success Tip
+                    </h4>
+                    <p class="text-xs text-on-surface-variant leading-relaxed font-medium opacity-80">
+                        Top candidates usually customize their portfolio to highlight projects that directly solve the challenges mentioned in the mission overview above.
+                    </p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</main>
+        </div>
+    </main>
+
+@section Scripts {
+    <script src="~/js/jobs.js" asp-append-version="true"></script>
+}

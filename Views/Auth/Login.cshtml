@@ -1,0 +1,120 @@
+@model CareerPathFinal.Contracts.Authentication.LoginRequest
+@{
+    ViewData["Title"] = "Sign In";
+    Layout = "_AuthLayout";
+    ViewData["AuthVisualTitle"] = "Precision growth powered by AI.";
+    ViewData["AuthVisualDesc"] = "Join over 10,000 professionals using data-driven insights to navigate their next career move with total confidence.";
+}
+
+@section Head {
+    @* Using global Tailwind config from _Layout *@
+}
+
+<!-- Message Banners -->
+<div class="w-full max-w-[420px] mb-6">
+    @if (TempData["Success"] != null)
+    {
+        <div class="cp-alert cp-alert-success mb-4">
+            <span class="material-symbols-outlined mr-3">check_circle</span>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+    {
+        <div class="cp-alert cp-alert-error mb-4">
+            <span class="material-symbols-outlined mr-3">error</span>
+            <div>
+                @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <div>@err.ErrorMessage</div>
+                }
+                @if (ViewData.ModelState.Values.SelectMany(v => v.Errors).Any(e => e.ErrorMessage.Contains("confirmed", StringComparison.OrdinalIgnoreCase)))
+                {
+                    <a asp-action="ResendConfirmation" asp-controller="Auth" class="font-label-sm text-error hover:underline mt-2 inline-block">Resend Verification Email</a>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Form Panel -->
+<div class="w-full max-w-[420px]">
+    <div class="text-center mb-8">
+        <h2 class="font-headline-lg text-on-background">Welcome back</h2>
+        <p class="font-body-md text-on-surface-variant mt-1">Please enter your details to sign in</p>
+    </div>
+
+    <form asp-action="Login" asp-controller="Auth" method="post" id="loginForm" novalidate>
+        @Html.AntiForgeryToken()
+
+        <div class="cp-form-group">
+            <label class="cp-label" for="email">Email Address</label>
+            <input asp-for="Email" id="email" class="cp-input" placeholder="name@company.com" autocomplete="email" />
+            <span asp-validation-for="Email" class="cp-form-error"></span>
+        </div>
+
+        <div class="cp-form-group">
+            <div class="flex justify-between items-center mb-2">
+                <label class="cp-label m-0" for="password">Password</label>
+                <a asp-action="ForgotPassword" asp-controller="Auth" class="font-label-md text-primary hover:underline">Forgot password?</a>
+            </div>
+            <div class="relative">
+                <input asp-for="Password" id="password" type="password" class="cp-input pr-12" placeholder="••••••••" autocomplete="current-password" />
+                <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePw('password', this)">
+                    <span class="material-symbols-outlined">visibility</span>
+                </button>
+            </div>
+            <span asp-validation-for="Password" class="cp-form-error"></span>
+        </div>
+
+        <div class="flex items-center gap-2 mt-4">
+            <input id="remember" type="checkbox" name="RememberMe" value="true" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary" />
+            <label for="remember" class="font-body-sm text-on-surface-variant cursor-pointer">Remember me for 30 days</label>
+        </div>
+
+        <button type="submit" class="cp-btn cp-btn-primary w-full mt-8">
+            Sign In
+        </button>
+
+        <div class="flex items-center gap-4 my-6">
+            <div class="flex-grow h-px bg-outline-variant"></div>
+            <span class="font-label-sm text-outline uppercase tracking-widest">or continue with</span>
+            <div class="flex-grow h-px bg-outline-variant"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <button type="button" class="cp-btn cp-btn-secondary w-full">
+                <svg width="20" height="20" viewBox="0 0 24 24" class="mr-2"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google
+            </button>
+            <button type="button" class="cp-btn cp-btn-secondary w-full">
+                <span class="material-symbols-outlined mr-2">terminal</span>
+                GitHub
+            </button>
+        </div>
+    </form>
+
+    <p class="text-center mt-10 font-body-sm text-on-surface-variant">
+        Don't have an account?
+        <a asp-action="Register" asp-controller="Auth" class="text-primary font-bold hover:underline">Create one free</a>
+    </p>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script>
+        function togglePw(id, btn) {
+            const inp = document.getElementById(id);
+            if (!inp) return;
+            const isPw = inp.type === 'password';
+            inp.type = isPw ? 'text' : 'password';
+            btn.querySelector('span').textContent = isPw ? 'visibility_off' : 'visibility';
+        }
+        if (window.FormValidation && FormValidation.initLoginValidation) {
+            FormValidation.initLoginValidation();
+        }
+    </script>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+    <script src="~/js/validation.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,133 @@
+@model CareerPathFinal.Contracts.UserProfile.UpdateUserProfileCvRequest
+@{
+    ViewData["Title"] = "AI Resume Analyzer";
+    Layout = "_Layout";
+}
+
+@section Head {
+    @* Using global Tailwind config from _Layout *@
+}
+
+<main class="cp-page">
+    <div class="max-w-7xl mx-auto pb-20">
+        <section class="flex flex-col items-center text-center mb-20">
+            <div class="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mb-8 border border-primary/20 shadow-lg shadow-primary/5">
+                <span class="material-symbols-outlined text-5xl text-primary">smart_toy</span>
+            </div>
+            <h1 class="font-headline-xl text-5xl text-on-background tracking-tight">AI Resume Analyzer</h1>
+            <p class="font-body-lg text-lg text-on-surface-variant mt-6 max-w-2xl mx-auto leading-relaxed">
+                Transform your career search with AI. Upload your CV to get instant skill analysis, actionable score feedback, and perfect job matches.
+            </p>
+        </section>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="max-w-3xl mx-auto mb-8">
+                <div class="cp-alert cp-alert-error">
+                    <span class="material-symbols-outlined mr-3">error</span>
+                    <div asp-validation-summary="All"></div>
+                </div>
+            </div>
+        }
+
+        <!-- Feature Grid (Job Card Style) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            @foreach (var item in new[] { 
+                new { Icon = "target", Title = "Job Matching", Text = "Align your profile with market demand." },
+                new { Icon = "analytics", Title = "Score & Feedback", Text = "Get clear, actionable improvements." },
+                new { Icon = "construction", Title = "Skill Extraction", Text = "We detect skills automatically." },
+                new { Icon = "tips_and_updates", Title = "AI Suggestions", Text = "Personalized guidance for you." }
+            })
+            {
+                <div class="cp-card cp-glass hover:border-primary/30 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                        <span class="material-symbols-outlined text-2xl">@item.Icon</span>
+                    </div>
+                    <h3 class="font-headline-md text-lg text-on-surface mb-2">@item.Title</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant">@item.Text</p>
+                </div>
+            }
+        </section>
+
+        <!-- Upload Form Card -->
+        <div class="cp-card cp-glass p-8 md:p-12 max-w-4xl mx-auto relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 opacity-[0.05] pointer-events-none text-primary">
+                <span class="material-symbols-outlined text-[200px]">architecture</span>
+            </div>
+
+            <form asp-action="UploadCv" asp-controller="Resume" method="post" enctype="multipart/form-data" id="cvForm" novalidate class="flex flex-col gap-8">
+                @Html.AntiForgeryToken()
+
+                <div class="cp-card border-2 border-dashed border-outline-variant bg-surface-container/30 rounded-3xl p-12 flex flex-col items-center justify-center cursor-pointer hover:border-primary/50 hover:bg-primary/5 transition-all group" id="dropZone">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-primary text-5xl" id="dropIcon">cloud_upload</span>
+                    </div>
+                    <h2 class="font-headline-md text-2xl text-on-surface mb-2 text-center" id="dropTitle">Drag and drop your resume</h2>
+                    <p class="font-body-md text-on-surface-variant mb-8 text-center">PDF, DOC, DOCX — Max 5MB</p>
+
+                    <label class="cp-btn cp-btn-primary px-12 cursor-pointer" for="cvFileInput">
+                        Browse Files
+                    </label>
+                    <input accept=".pdf,.doc,.docx" class="hidden" id="cvFileInput" name="CvFile" type="file" onchange="handleFile(this)" />
+                    <p class="mt-4 font-label-md text-primary font-bold hidden" id="selectedFile">No file selected</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mt-4">
+                    <button class="cp-btn cp-btn-primary px-10 disabled:opacity-50 disabled:scale-100"
+                            id="uploadBtn" type="submit" disabled>
+                        <span class="material-symbols-outlined mr-2">neurology</span>
+                        Analyze My Resume
+                    </button>
+                    <a asp-action="Match" asp-controller="Resume"
+                       class="cp-btn cp-btn-secondary px-10">
+                        Skip to Job Matching
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        function handleFile(input) {
+            const file = input.files[0];
+            const btn = document.getElementById('uploadBtn');
+            const label = document.getElementById('selectedFile');
+            const icon = document.getElementById('dropIcon');
+            const title = document.getElementById('dropTitle');
+
+            if (!file) { btn.disabled = true; label.classList.add('hidden'); return; }
+
+            const allowed = ['.pdf','.doc','.docx'];
+            const ext = '.' + file.name.split('.').pop().toLowerCase();
+            if (!allowed.includes(ext)) {
+                alert('Please upload a PDF, DOC, or DOCX file.');
+                input.value = ''; btn.disabled = true; return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be under 5MB.');
+                input.value = ''; btn.disabled = true; return;
+            }
+
+            label.textContent = `Selected: ${file.name}`;
+            label.classList.remove('hidden');
+            icon.textContent = 'check_circle';
+            title.textContent = 'File selected — ready to analyze';
+            btn.disabled = false;
+        }
+
+        const zone = document.getElementById('dropZone');
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('bg-primary/10', 'border-primary/50'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('bg-primary/10', 'border-primary/50'));
+        zone.addEventListener('drop', e => {
+            e.preventDefault(); zone.classList.remove('bg-primary/10', 'border-primary/50');
+            if (e.dataTransfer.files.length) {
+                const dt = new DataTransfer();
+                dt.items.add(e.dataTransfer.files[0]);
+                document.getElementById('cvFileInput').files = dt.files;
+                handleFile(document.getElementById('cvFileInput'));
+            }
+        });
+    </script>
+}

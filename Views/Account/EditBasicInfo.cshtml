@@ -1,0 +1,105 @@
+@model CareerPathFinal.Contracts.UserProfile.UserProfileResponse
+@{
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+    Layout = isAjax ? null : "_Layout";
+}
+
+<!-- Decorative Geometric Element -->
+<div class="absolute -top-24 -right-24 w-96 h-96 bg-primary-fixed opacity-10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 -left-12 w-48 h-48 bg-secondary-fixed opacity-10 rotate-45 pointer-events-none"></div>
+<div class="max-w-4xl mx-auto relative z-10">
+<!-- Header with Back Button -->
+<div class="flex items-center gap-4 mb-8">
+<button class="group flex items-center justify-center w-10 h-10 rounded-full border border-slate-200 bg-surface hover:border-primary hover:text-primary transition-all" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Edit Basic Info</h1>
+<p class="font-body-md text-on-surface-variant mt-1">Keep your professional identity up to date for better career matching.</p>
+</div>
+</div>
+<!-- Form Card -->
+<div class="form-card bg-surface p-8 md:p-10 rounded-xl shadow-sm border border-outline-variant">
+<form asp-action="EditBasicInfo" asp-controller="Account" id="editBasicInfoForm" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+<!-- First Name -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="FirstName">First Name</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" id="FirstName" name="FirstName" placeholder="Enter first name" type="text" value="@Model?.FullName?.Split(' ').FirstOrDefault()"/>
+</div>
+                                @Html.ValidationMessage("FirstName", "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+<!-- Last Name -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="LastName">Last Name</label>
+<div class="relative">
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" id="LastName" name="LastName" placeholder="Enter last name" type="text" value="@Model?.FullName?.Split(' ').LastOrDefault()"/>
+</div>
+                                @Html.ValidationMessage("LastName", "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+<!-- Gender -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="Gender">Gender</label>
+<select class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md appearance-none" id="Gender" name="Gender">
+<option value="">-- Select --</option>
+@foreach (var g in Enum.GetValues<CareerPathFinal.Entities.UserGender>())
+{
+    <option value="@g" selected="@(Model?.Gender?.ToString() == g.ToString())">@g</option>
+}
+</select>
+                                @Html.ValidationMessageFor(m => m.Gender, "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+<!-- Job Title -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="JobTitle">Job Title</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" id="JobTitle" name="JobTitle" placeholder="e.g. Senior Product Designer" type="text" value="@Model?.JobTitle"/>
+                                @Html.ValidationMessageFor(m => m.JobTitle, "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+<!-- Company -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="Company">Current Company</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" id="CurrentCompany" name="CurrentCompany" placeholder="e.g. TechCorp Solutions" type="text" value="@Model?.CurrentCompany"/>
+                                @Html.ValidationMessageFor(m => m.CurrentCompany, "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+<!-- Experience -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="ExperienceYears">Years of Experience</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" id="YearsOfExperience" name="YearsOfExperience" placeholder="e.g. 5" type="number" value="@Model?.YearsOfExperience"/>
+                                @Html.ValidationMessageFor(m => m.YearsOfExperience, "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+<!-- Country -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="Country">Country</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" id="Country" name="Country" placeholder="e.g. United States" type="text" value="@Model?.Country"/>
+                                @Html.ValidationMessageFor(m => m.Country, "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+<!-- City -->
+<div class="space-y-2">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="City">City</label>
+<input class="w-full px-4 py-3 bg-surface border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all font-body-md" id="City" name="City" placeholder="e.g. San Francisco" type="text" value="@Model?.City"/>
+                                @Html.ValidationMessageFor(m => m.City, "", new { @class = "text-error text-xs font-medium" })
+                            </div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-12 flex flex-col sm:flex-row items-center justify-end gap-4 border-t border-outline-variant pt-8">
+<button class="w-full sm:w-auto px-8 py-3 text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors order-2 sm:order-1" onclick="window.closeAjaxModal ? window.closeAjaxModal() : window.history.back()" type="button">
+                                Cancel
+                            </button>
+<button class="w-full sm:w-auto px-10 py-3 bg-primary text-on-primary rounded-lg font-label-caps text-label-caps hover:bg-primary-dark transition-all shadow-md hover:shadow-lg active:scale-95 order-1 sm:order-2" type="submit">
+                                Save Changes
+                            </button>
+</div>
+</form>
+</div>
+<!-- Guidance Note -->
+<div class="mt-8 p-6 bg-surface-container-low rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined text-secondary">info</span>
+<div>
+<h4 class="font-headline-md text-sm text-secondary">Why this matters</h4>
+<p class="text-sm font-body-md text-slate-600 mt-1">Accurate basic information helps our AI engine match you with the right mentors and career pathways tailored to your location and industry context.</p>
+</div>
+</div>
+</div>

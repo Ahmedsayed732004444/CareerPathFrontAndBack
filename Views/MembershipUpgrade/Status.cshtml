@@ -1,0 +1,116 @@
+@using CareerPathFinal.Entities
+@model CareerPathFinal.Abstractions.PaginatedList<CareerPathFinal.Contracts.Users.MembershipUpgradeResponse>
+@{
+    ViewData["Title"] = "Upgrade Requests";
+}
+@section Scripts {
+    <script src="~/js/membership-upgrade.js" asp-append-version="true"></script>
+}
+
+@* Using global Tailwind config from _Layout *@
+
+<main class="cp-page">
+    <div class="max-w-4xl mx-auto">
+        <div class="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <h1 class="font-headline-xl text-on-background tracking-tight">Upgrade Requests</h1>
+                <p class="font-body-lg text-on-surface-variant mt-2">Track the status of your Company account applications.</p>
+            </div>
+            <a asp-action="Request" asp-controller="MembershipUpgrade" class="cp-btn cp-btn-primary px-8">
+                <span class="material-symbols-outlined mr-2">add</span>
+                New Request
+            </a>
+        </div>
+
+        @if (Model == null || !Model.Items.Any())
+        {
+            <div class="cp-empty py-32">
+                <div class="w-24 h-24 bg-surface-container rounded-3xl flex items-center justify-center mb-8">
+                    <span class="material-symbols-outlined text-outline text-5xl">inbox</span>
+                </div>
+                <h2 class="cp-empty__title">No requests yet</h2>
+                <p class="cp-empty__text">Submit a membership upgrade request to start posting jobs on CareerPath.</p>
+                <a asp-action="Request" asp-controller="MembershipUpgrade" class="cp-btn cp-btn-primary mt-8">Request Upgrade</a>
+            </div>
+        }
+        else
+        {
+            <div class="flex flex-col gap-4">
+                @foreach (var item in Model.Items)
+                {
+                    var statusBadge = item.Status == RequestStatus.Pending ? "cp-badge-warning"
+                                    : item.Status == RequestStatus.Approved ? "cp-badge-success"
+                                    : "cp-badge-error";
+                    var statusIcon = item.Status == RequestStatus.Pending ? "schedule"
+                                   : item.Status == RequestStatus.Approved ? "check_circle"
+                                   : "cancel";
+                    var statusLabel = item.Status.ToString();
+
+                    <div class="cp-card cp-glass p-6 flex flex-col md:flex-row md:items-center gap-6 group hover:border-primary/30 transition-all border-outline-variant/30">
+                        <div class="w-14 h-14 rounded-2xl bg-surface-container flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-outline-variant text-2xl">@(item.Status == RequestStatus.Approved ? "business_center" : "corporate_fare")</span>
+                        </div>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-on-surface text-lg truncate mb-1">
+                                @(string.IsNullOrEmpty(item.Note) ? "No application note provided" : item.Note)
+                            </div>
+                            <div class="flex items-center gap-2 font-body-sm text-outline">
+                                <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                Submitted @item.RequestedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-4">
+                            <span class="cp-badge @statusBadge flex items-center gap-2 px-4 py-1.5 font-bold uppercase tracking-widest text-[11px]">
+                                <span class="material-symbols-outlined text-[16px]">@statusIcon</span>
+                                @statusLabel
+                            </span>
+
+                            @if (User.HasClaim("permissions", "membershipUpgradeRequests:approve") && item.Status == RequestStatus.Pending)
+                            {
+                                <div class="flex items-center gap-2 border-l border-outline-variant/30 pl-4">
+                                    <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="inline">
+                                        @Html.AntiForgeryToken()
+                                        <button class="cp-btn cp-btn-secondary cp-btn-sm text-success h-9">Approve</button>
+                                    </form>
+                                    <form asp-action="Reject" asp-route-id="@item.Id" method="post" class="inline" onsubmit="return confirm('Reject this request?')">
+                                        @Html.AntiForgeryToken()
+                                        <button class="cp-btn cp-btn-ghost cp-btn-sm text-error h-9">Reject</button>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @if (Model.TotalPages > 1)
+            {
+                <div class="flex justify-center items-center gap-2 mt-12">
+                    @if (Model.HasPreviousPage)
+                    {
+                        <a class="cp-btn cp-btn-secondary cp-btn-icon" asp-action="Status" asp-route-pageNumber="@(Model.PageNumber - 1)">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </a>
+                    }
+                    
+                    <div class="flex items-center gap-1">
+                        @for (int i = 1; i <= Model.TotalPages; i++)
+                        {
+                            <a class="w-10 h-10 flex items-center justify-center rounded-xl font-bold transition-all @(i == Model.PageNumber ? "bg-primary text-on-primary shadow-lg shadow-primary/20" : "text-on-surface-variant hover:bg-surface-container")" 
+                               asp-action="Status" asp-route-pageNumber="@i">@i</a>
+                        }
+                    </div>
+
+                    @if (Model.HasNextPage)
+                    {
+                        <a class="cp-btn cp-btn-secondary cp-btn-icon" asp-action="Status" asp-route-pageNumber="@(Model.PageNumber + 1)">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </a>
+                    }
+                </div>
+            }
+        }
+    </div>
+</main>

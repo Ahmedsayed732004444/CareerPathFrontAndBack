@@ -1,0 +1,68 @@
+@model IEnumerable<MembershipUpgradeResponse>
+
+<div class="cp-admin-table-card">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-surface-2 text-muted font-label-sm text-[12px] uppercase tracking-wider border-b border-border">
+                    <th class="px-6 py-4 font-bold">Request ID</th>
+                    <th class="px-6 py-4 font-bold">User Reference</th>
+                    <th class="px-6 py-4 font-bold">Note / Reason</th>
+                    <th class="px-6 py-4 font-bold">Status</th>
+                    <th class="px-6 py-4 font-bold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+                @foreach (var u in Model) {
+                    <tr class="hover:bg-surface-2 transition-colors">
+                        <td class="px-6 py-4">
+                            <span class="font-mono text-[12px] bg-surface-2 px-2 py-0.5 rounded border border-border">@u.Id.Substring(0, 8)</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-ink">@u.UserId.Substring(Math.Max(0, u.UserId.Length - 8))</td>
+                        <td class="px-6 py-4">
+                            <div class="max-w-[240px] truncate text-sm text-muted" title="@u.Note">@u.Note</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            @{
+                                string badgeClass = u.Status switch {
+                                    CareerPathFinal.Entities.RequestStatus.Pending => "bg-primary-container text-on-primary-container border-primary/10",
+                                    CareerPathFinal.Entities.RequestStatus.Approved => "bg-secondary-container text-on-secondary-container border-secondary/10",
+                                    CareerPathFinal.Entities.RequestStatus.Rejected => "bg-error-container text-on-error-container border-error/10",
+                                    _ => "bg-surface-2 text-muted border-border"
+                                };
+                                string dotClass = u.Status switch {
+                                    CareerPathFinal.Entities.RequestStatus.Pending => "bg-primary",
+                                    CareerPathFinal.Entities.RequestStatus.Approved => "bg-secondary",
+                                    CareerPathFinal.Entities.RequestStatus.Rejected => "bg-error",
+                                    _ => "bg-muted"
+                                };
+                            }
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-bold border @badgeClass">
+                                <span class="w-1.5 h-1.5 rounded-full @dotClass"></span>
+                                @u.Status
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex justify-end gap-2">
+                                @if (u.Status == CareerPathFinal.Entities.RequestStatus.Pending) {
+                                    <form asp-controller="Admin" asp-action="ApproveUpgrade" asp-route-id="@u.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-secondary/10 text-secondary transition-all" title="Approve">
+                                            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                        </button>
+                                    </form>
+                                    <form asp-controller="Admin" asp-action="RejectUpgrade" asp-route-id="@u.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-error/10 text-error transition-all" title="Reject">
+                                            <span class="material-symbols-outlined text-[20px]">cancel</span>
+                                        </button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

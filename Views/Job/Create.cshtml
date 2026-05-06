@@ -1,0 +1,368 @@
+@{
+    ViewData["Title"] = "Post a Job";
+    var returnUrl = Context.Request.Query["returnUrl"].ToString();
+}
+
+<main class="cp-page">
+    <div class="max-w-5xl mx-auto pb-20">
+        <header class="mb-12">
+            <div class="flex items-center gap-3 mb-6">
+                <a href="@(string.IsNullOrEmpty(returnUrl) ? Url.Action("Dashboard", "Company") : returnUrl)" 
+                   class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-all border border-outline-variant/30">
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                </a>
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-outline">
+                    <span>Employer Portal</span>
+                    <span class="material-symbols-outlined text-[10px]">chevron_right</span>
+                    <span class="text-primary">Create New Listing</span>
+                </div>
+            </div>
+            <h1 class="font-headline-xl text-5xl text-on-surface tracking-tight mb-4">Post a New Opportunity</h1>
+            <p class="font-body-lg text-lg text-on-surface-variant max-w-2xl leading-relaxed">Define your role requirements and attract top-tier talent with AI-enhanced matching.</p>
+        </header>
+
+        <div class="mb-16">
+            <div class="flex items-center justify-between relative px-4">
+                <div class="absolute top-1/2 left-0 w-full h-[2px] bg-outline-variant/30 -translate-y-1/2 -z-10"></div>
+                <div class="absolute top-1/2 left-0 h-[2px] bg-primary transition-all duration-700 ease-out -translate-y-1/2 -z-10 shadow-[0_0_15px_rgba(var(--cp-primary-rgb),0.5)]" id="progress-bar" style="width: 0%;"></div>
+                
+                <div class="flex flex-col items-center gap-3 step-active group">
+                    <div class="step-number w-12 h-12 rounded-2xl bg-surface border-2 border-primary flex items-center justify-center font-bold text-sm text-primary shadow-lg shadow-primary/10 transition-all group-hover:scale-110">01</div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-primary">Core Details</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 step-inactive group">
+                    <div class="step-number w-12 h-12 rounded-2xl bg-surface border-2 border-outline-variant flex items-center justify-center font-bold text-sm text-outline transition-all group-hover:border-primary/50">02</div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-outline">Compensation</span>
+                </div>
+                <div class="flex flex-col items-center gap-3 step-inactive group">
+                    <div class="step-number w-12 h-12 rounded-2xl bg-surface border-2 border-outline-variant flex items-center justify-center font-bold text-sm text-outline transition-all group-hover:border-primary/50">03</div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-outline">Requirements</span>
+                </div>
+            </div>
+        </div>
+
+        @if (!ViewData.ModelState.IsValid) {
+            <div class="cp-alert cp-alert-error mb-8 flex items-center gap-4">
+                <span class="material-symbols-outlined text-2xl">error</span>
+                <div>
+                    <h4 class="font-bold">Please check your input</h4>
+                    <p class="text-sm opacity-90">Some required fields are missing or invalid.</p>
+                </div>
+            </div>
+        }
+        <div class="hidden cp-alert cp-alert-error mb-8" id="formErrBanner">
+            <span class="material-symbols-outlined mr-3">warning</span> Please fix the highlighted fields before submitting.
+        </div>
+
+        <form asp-action="Create" asp-controller="Job" method="post" id="jobForm" novalidate class="space-y-10">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+            <!-- Core Information -->
+            <section class="cp-card cp-glass p-10 border-t-4 border-t-primary shadow-xl">
+                <div class="flex items-center gap-5 mb-10">
+                    <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center text-primary border border-primary/20">
+                        <span class="material-symbols-outlined text-3xl">info</span>
+                    </div>
+                    <div>
+                        <h2 class="text-headline-md font-headline-md text-on-surface">Core Information</h2>
+                        <p class="text-xs font-bold text-outline uppercase tracking-widest mt-1">Basic role identifiers</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-3 col-span-2 md:col-span-1">
+                        <label class="cp-label" for="jobTitle">Job Title <span class="text-error ml-0.5">*</span></label>
+                        <input class="cp-input" id="jobTitle" name="JobTitle" placeholder="e.g. Senior Software Engineer" type="text" autocomplete="off" />
+                        <span class="cp-form-error hidden" id="jobTitle_err">Title must be at least 3 characters.</span>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="cp-label" for="jobType">Employment Type <span class="text-error ml-0.5">*</span></label>
+                        <select class="cp-input appearance-none" id="jobType" name="JobType" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C/polyline%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.25em;">
+                            <option value="">Select type...</option>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Remote">Remote</option>
+                        </select>
+                        <span class="cp-form-error hidden" id="jobType_err">Please select a job type.</span>
+                    </div>
+                    <div class="space-y-3 col-span-2">
+                        <label class="cp-label" for="jobLocation">Location <span class="text-outline text-[10px] font-bold uppercase tracking-widest ml-2">(optional)</span></label>
+                        <div class="relative group">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">location_on</span>
+                            <input class="cp-input !pl-12" id="jobLocation" name="Location" placeholder="San Francisco, CA or Remote" type="text"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compensation & Timeline -->
+            <section class="cp-card cp-glass p-10 border-t-4 border-t-secondary shadow-xl">
+                <div class="flex items-center gap-5 mb-10">
+                    <div class="w-14 h-14 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary border border-secondary/20">
+                        <span class="material-symbols-outlined text-3xl">payments</span>
+                    </div>
+                    <div>
+                        <h2 class="text-headline-md font-headline-md text-on-surface">Compensation & Timeline</h2>
+                        <p class="text-xs font-bold text-outline uppercase tracking-widest mt-1">Budgetary parameters</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-3">
+                        <label class="cp-label" for="salaryMin">Min Annual Salary <span class="text-outline text-[10px] font-bold ml-1 uppercase">(USD)</span></label>
+                        <div class="relative group">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-outline font-bold text-sm">$</span>
+                            <input id="salaryMin" name="SalaryMin" type="number" min="0" class="cp-input !pl-8" placeholder="45,000" />
+                        </div>
+                        <span class="cp-form-error hidden" id="salary_err">Min salary must be less than or equal to max salary.</span>
+                    </div>
+                    <div class="space-y-3">
+                        <label class="cp-label" for="salaryMax">Max Annual Salary <span class="text-outline text-[10px] font-bold ml-1 uppercase">(USD)</span></label>
+                        <div class="relative group">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-outline font-bold text-sm">$</span>
+                            <input id="salaryMax" name="SalaryMax" type="number" min="0" class="cp-input !pl-8" placeholder="85,000" />
+                        </div>
+                    </div>
+                    <div class="col-span-2 space-y-3">
+                        <label class="cp-label" for="jobDeadline">Application Deadline <span class="text-outline text-[10px] font-bold uppercase tracking-widest ml-2">(optional)</span></label>
+                        <div class="relative group">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">calendar_month</span>
+                            <input id="jobDeadline" name="DeadlineDate" class="cp-input !pl-12" type="date" />
+                        </div>
+                        <span class="cp-form-error hidden" id="jobDeadline_err">Deadline must be in the future.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Role & Requirements -->
+            <section class="cp-card cp-glass p-10 border-t-4 border-t-tertiary shadow-xl">
+                <div class="flex items-center gap-5 mb-10">
+                    <div class="w-14 h-14 bg-tertiary/10 rounded-2xl flex items-center justify-center text-tertiary border border-tertiary/20">
+                        <span class="material-symbols-outlined text-3xl">description</span>
+                    </div>
+                    <div>
+                        <h2 class="text-headline-md font-headline-md text-on-surface">Role & Requirements</h2>
+                        <p class="text-xs font-bold text-outline uppercase tracking-widest mt-1">Detailed specifications</p>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-end">
+                            <label class="cp-label" for="jobDesc">Detailed Description <span class="text-error ml-0.5">*</span></label>
+                            <span class="text-[10px] font-bold text-outline uppercase tracking-widest" id="descCount">0 / 2000</span>
+                        </div>
+                        <textarea class="cp-input min-h-[200px]" id="jobDesc" name="JobDescription" placeholder="Describe the daily responsibilities, technical stack, and team culture..." maxlength="2000" oninput="updateDescCount(this.value)"></textarea>
+                        <span class="cp-form-error hidden" id="jobDesc_err">Description must be at least 50 characters.</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="cp-label">Key Requirements & Skills <span class="text-error ml-0.5">*</span></label>
+                        <div class="flex flex-wrap gap-2.5 mb-2" id="tag-container">
+                            <!-- Tags injected via JS -->
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="relative flex-1 group">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">bolt</span>
+                                <input class="cp-input !pl-12" id="requirementInput" placeholder="Add a skill or qualification (e.g. React, Python)..." type="text"/>
+                            </div>
+                            <button class="cp-btn cp-btn-secondary !px-6" id="addRequirementBtn" type="button">Add</button>
+                        </div>
+                        <div id="reqHidden"></div>
+                        <span class="cp-form-error hidden" id="req_err">Please add at least one core requirement.</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="flex items-center justify-between pt-12 border-t border-outline-variant/30">
+                <a href="@(string.IsNullOrEmpty(returnUrl) ? Url.Action("Dashboard", "Company") : returnUrl)" class="cp-btn cp-btn-ghost !px-2 group">
+                    <span class="material-symbols-outlined mr-2 group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    Discard Listing
+                </a>
+                <button class="cp-btn cp-btn-primary px-12 py-4 shadow-2xl shadow-primary/30" id="submitBtn" type="submit">
+                    Post Opportunity <span class="material-symbols-outlined ml-2">rocket_launch</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        function updateDescCount(val) {
+            const el = document.getElementById('descCount');
+            const n = val.length;
+            el.textContent = n + ' / 2000';
+            el.className = 'text-xs font-body-md ' + (n > 1800 ? 'text-error' : n > 1400 ? 'text-tertiary' : 'text-outline');
+            updateProgress();
+        }
+
+        // Tag Management Script
+        const reqInput = document.getElementById('requirementInput');
+        const addBtn = document.getElementById('addRequirementBtn');
+        const tagContainer = document.getElementById('tag-container');
+        const reqHidden = document.getElementById('reqHidden');
+
+        let requirements = [];
+
+        function renderTags() {
+            tagContainer.innerHTML = '';
+            reqHidden.innerHTML = '';
+            requirements.forEach((req, index) => {
+                const tag = document.createElement('div');
+                tag.className = 'px-4 py-2 bg-primary/10 text-primary rounded-2xl text-xs font-bold uppercase tracking-widest flex items-center gap-3 border border-primary/20 group hover:bg-primary hover:text-on-primary transition-all duration-300';
+                tag.innerHTML = `<span>${req}</span> <button type="button" onclick="removeTag(${index})" class="material-symbols-outlined text-[16px] opacity-60 group-hover:opacity-100 hover:scale-125 transition-all">close</button>`;
+                tagContainer.appendChild(tag);
+
+                const inp = document.createElement('input');
+                inp.type = 'hidden'; inp.name = 'JobRequirements'; inp.value = req;
+                reqHidden.appendChild(inp);
+            });
+            updateProgress();
+        }
+
+        function addReq(val) {
+            val = val.trim().replace(/,$/, '').trim();
+            if (val && !requirements.includes(val)) {
+                requirements.push(val);
+                renderTags();
+            }
+            reqInput.value = '';
+        }
+
+        addBtn.addEventListener('click', () => {
+            if (reqInput.value.trim() !== '') {
+                addReq(reqInput.value);
+            }
+        });
+
+        reqInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                addReq(this.value);
+            }
+            if (e.key === 'Backspace' && this.value === '' && requirements.length > 0) {
+                requirements.pop();
+                renderTags();
+            }
+        });
+        reqInput.addEventListener('blur', function() {
+            if (this.value.trim()) addReq(this.value);
+        });
+
+        window.removeTag = function(index) {
+            requirements.splice(index, 1);
+            renderTags();
+        }
+
+        // Progress Bar logic
+        const progressBar = document.getElementById('progress-bar');
+        const steps = document.querySelectorAll('.step-number');
+        
+        function updateProgress() {
+            var title = document.getElementById('jobTitle').value.trim();
+            var type  = document.getElementById('jobType').value;
+            var desc  = document.getElementById('jobDesc').value.trim();
+            var minS  = document.getElementById('salaryMin').value;
+            var maxS  = document.getElementById('salaryMax').value;
+            var dl    = document.getElementById('jobDeadline').value;
+
+            let filledFields = 0;
+            let totalFields = 7; 
+
+            if(title) filledFields++;
+            if(type) filledFields++;
+            if(minS || maxS || dl) filledFields++; 
+            if(desc.length >= 50) filledFields++;
+            if(requirements.length > 0) filledFields++;
+            
+            const percentage = (filledFields / 5) * 100;
+            progressBar.style.width = Math.min(percentage, 100) + '%';
+            
+            if (title && type) {
+                steps[1].parentElement.classList.replace('step-inactive', 'step-active');
+            } else {
+                steps[1].parentElement.classList.replace('step-active', 'step-inactive');
+            }
+            
+            if (desc.length >= 50 && requirements.length > 0) {
+                steps[2].parentElement.classList.replace('step-inactive', 'step-active');
+            } else {
+                steps[2].parentElement.classList.replace('step-active', 'step-inactive');
+            }
+        }
+
+        ['jobTitle','jobType','jobDesc', 'salaryMin', 'salaryMax', 'jobDeadline'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.addEventListener('input', updateProgress);
+        });
+
+        // Validation
+        document.getElementById('jobForm').addEventListener('submit', function(e) {
+            var ok = true;
+
+            function v(id, condition, errId) {
+                var el  = document.getElementById(id);
+                var err = document.getElementById(errId);
+                if (!condition) {
+                    if (el)  el.classList.add('!border-error', '!ring-error/20');
+                    if (err) err.classList.remove('hidden');
+                    ok = false;
+                } else {
+                    if (el)  el.classList.remove('!border-error', '!ring-error/20');
+                    if (err) err.classList.add('hidden');
+                }
+            }
+
+            v('jobTitle', document.getElementById('jobTitle').value.trim().length >= 3, 'jobTitle_err');
+            v('jobType',  document.getElementById('jobType').value !== '',               'jobType_err');
+            v('jobDesc',  document.getElementById('jobDesc').value.trim().length >= 50,  'jobDesc_err');
+
+            var dl = document.getElementById('jobDeadline').value;
+            if (dl) {
+                v('jobDeadline', new Date(dl) > new Date(), 'jobDeadline_err');
+            } else {
+                document.getElementById('jobDeadline').classList.remove('is-invalid');
+                document.getElementById('jobDeadline_err').style.display = 'none';
+            }
+
+            var sMinEl = document.getElementById('salaryMin');
+            var sMaxEl = document.getElementById('salaryMax');
+            if (sMinEl.value && sMaxEl.value) {
+                v('salaryMin', parseFloat(sMinEl.value) <= parseFloat(sMaxEl.value), 'salary_err');
+            } else {
+                document.getElementById('salary_err').style.display = 'none';
+                sMinEl.classList.remove('is-invalid');
+            }
+
+            var reqErr = document.getElementById('req_err');
+            if (requirements.length === 0) {
+                reqErr.style.display = 'flex'; ok = false;
+            } else {
+                reqErr.style.display = 'none';
+            }
+
+            if (!ok) {
+                e.preventDefault();
+                document.getElementById('formErrBanner').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                var btn = document.getElementById('submitBtn');
+                btn.disabled = true;
+                btn.innerHTML = 'Analyzing & Posting... <span class="material-symbols-outlined h-5 w-5 animate-spin">sync</span>';
+            }
+        });
+
+        document.getElementById('jobForm').addEventListener('input', function() {
+            document.getElementById('formErrBanner').classList.add('hidden');
+        });
+        
+        // Initial progress check
+        setTimeout(updateProgress, 100);
+    </script>
+    <script src="~/js/jobs.js" asp-append-version="true"></script>
+}
