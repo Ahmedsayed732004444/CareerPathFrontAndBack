@@ -44,7 +44,11 @@ public class AccountController(IUserProfileService userProfileService, IUserServ
     }
 
     [HttpGet]
-    public IActionResult EditEducation() => View();
+    public async Task<IActionResult> EditEducation()
+    {
+        var profile = await _userProfileService.GetAsync(User.GetUserId()!);
+        return View(profile);
+    }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -63,7 +67,11 @@ public class AccountController(IUserProfileService userProfileService, IUserServ
     }
 
     [HttpGet]
-    public IActionResult EditSummary() => View();
+    public async Task<IActionResult> EditSummary()
+    {
+        var profile = await _userProfileService.GetAsync(User.GetUserId()!);
+        return View(profile);
+    }
 
     [HttpPost]
     [ValidateAntiForgeryToken]

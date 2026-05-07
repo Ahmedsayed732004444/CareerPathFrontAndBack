@@ -1,30 +1,42 @@
 /* ── Admin Dashboard Styles ──────────────────────────── */
+
 .cp-admin-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: var(--cp-space-6);
     margin-bottom: var(--cp-space-12);
 }
 
 .cp-admin-card {
-    composes: cp-card;
+    background: var(--cp-surface);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--cp-radius-lg);
     padding: var(--cp-space-6);
     display: flex;
     flex-direction: column;
     justify-content: center;
+    transition: all var(--cp-transition);
+    position: relative;
+    overflow: hidden;
 }
 
 .cp-admin-stat-label {
-    composes: font-label-md;
+    font-family: var(--cp-font-sans);
+    font-weight: var(--cp-font-weight-medium);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--cp-muted);
     margin-bottom: 4px;
 }
 
 .cp-admin-stat-value {
-    composes: font-headline-lg;
+    font-family: var(--cp-font-tight);
+    font-weight: var(--cp-font-weight-bold);
     font-size: 2rem;
     color: var(--cp-ink);
     margin: 0;
+    line-height: var(--cp-line-height-tight);
 }
 
 .cp-admin-stat-icon {
@@ -41,7 +53,17 @@
     color: var(--cp-primary);
 }
 
-/* Tabs */
+/* ── Sections ── */
+.cp-admin-section {
+    animation: cp-fade-up 0.3s ease forwards;
+    margin-top: var(--cp-space-8);
+}
+
+    .cp-admin-section.hidden {
+        display: none !important;
+    }
+
+/* ── Tabs ── */
 .cp-admin-tabs {
     display: flex;
     gap: 8px;
@@ -65,22 +87,29 @@
     color: var(--cp-muted);
 }
 
-.cp-admin-tab.is-active {
-    background: var(--cp-primary);
-    color: var(--cp-inverse);
-    box-shadow: var(--cp-shadow-md);
+    .cp-admin-tab.is-active {
+        background: var(--cp-primary);
+        color: var(--cp-inverse);
+        box-shadow: var(--cp-shadow-md);
+    }
+
+/* ── Table Card ── */
+.cp-admin-table-card {
+    background: var(--cp-surface);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--cp-radius-lg);
+    overflow: hidden;
 }
 
-.cp-admin-section {
-    display: none;
-    animation: cp-fade-up 0.3s ease forwards;
+/* ── Loading state ── */
+.cp-admin-loading {
+    padding: 3rem;
+    text-align: center;
+    color: var(--cp-muted);
+    font-size: 0.875rem;
 }
 
-.cp-admin-section.is-visible {
-    display: block;
-}
-
-/* Modals */
+/* ── Modals ── */
 .cp-admin-overlay {
     position: fixed;
     inset: 0;
@@ -92,10 +121,41 @@
     justify-content: center;
 }
 
+    .cp-admin-overlay.is-open {
+        display: flex;
+    }
+
 .cp-admin-modal {
-    composes: cp-card;
+    background: var(--cp-surface);
+    border: 1px solid var(--cp-border);
+    border-radius: var(--cp-radius-lg);
     padding: var(--cp-space-8);
     width: 100%;
     max-width: 500px;
     animation: cp-scale-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: var(--cp-shadow-lg);
+}
+
+@keyframes cp-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cp-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }

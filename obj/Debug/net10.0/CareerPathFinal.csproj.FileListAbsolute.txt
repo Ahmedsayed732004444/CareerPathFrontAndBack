@@ -216,7 +216,6 @@ C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\n
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\38f6lquc04-{0}-vac8vddz3x-vac8vddz3x.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\y5ahw9obui-{0}-s2mjhca82i-s2mjhca82i.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\7ukpafogxk-{0}-aw5jcsi2sa-aw5jcsi2sa.gz
-C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\z2byxp4oum-{0}-36amtttk9m-36amtttk9m.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\bin\Debug\net10.0\CloudinaryDotNet.dll
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\bin\Debug\net10.0\Microsoft.AspNetCore.Razor.Language.dll
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\bin\Debug\net10.0\Microsoft.Build.dll
@@ -355,7 +354,6 @@ C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\n
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\xc0xvonscw-{0}-6k0rbfq7an-6k0rbfq7an.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\95q0vh3y6n-{0}-nzqgcfrqwm-nzqgcfrqwm.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
-C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\j70uk8x1nb-{0}-nykaa0e29g-nykaa0e29g.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\c96qfsrzty-{0}-ptowthkffb-ptowthkffb.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\0q1tbf7jhr-{0}-wy6vutwsm5-wy6vutwsm5.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\lhbydf4xex-{0}-um3hp66thn-um3hp66thn.gz
@@ -369,5 +367,9 @@ C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\n
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\q065q4xusg-{0}-n0ylfw7l3w-n0ylfw7l3w.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\q9rkhh5c5n-{0}-ojwzhpe2u5-ojwzhpe2u5.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\wkj0dreh72-{0}-1fzhjfm8rl-1fzhjfm8rl.gz
-C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\tzjoiktjrk-{0}-87n2v5ug6w-87n2v5ug6w.gz
 C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\jyt60qfs86-{0}-a0v00gkmk5-a0v00gkmk5.gz
+C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\CareerPathFinal.sourcelink.json
+C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\8xyg9tlik2-{0}-84e99z898u-84e99z898u.gz
+C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\tzjoiktjrk-{0}-5euef4uw9g-5euef4uw9g.gz
+C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\j70uk8x1nb-{0}-q2i3wa5dg8-q2i3wa5dg8.gz
+C:\Users\AIO\Downloads\CareerPath_Output\CareerPath_FinalProject_Mvc\obj\Debug\net10.0\compressed\z2byxp4oum-{0}-u88pyrcsgu-u88pyrcsgu.gz

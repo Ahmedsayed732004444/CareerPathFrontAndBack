@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CareerPathFinal")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+091b87dd3bf3be3a5b343ee16561c63af43cc82e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+98cf68493fa4b2dc7951d78d54055e713d2dbd3a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CareerPathFinal")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CareerPathFinal")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

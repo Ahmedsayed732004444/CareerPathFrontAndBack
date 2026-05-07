@@ -14,10 +14,10 @@
          DateTime? DeadlineDate,
          bool IsActive,
          bool IApplied,
-         CompanyDetailes CompanyDetailes
+         CompanyDetails CompanyDetails
 
       );
-    public record CompanyDetailes
+    public record CompanyDetails
     (
         string CompanyId,
         string Name,

@@ -8,124 +8,135 @@
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 }
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-12 relative">
-        @if (TempData["Success"] != null)
-        {
-            <div class="mb-8 p-4 bg-secondary-container text-on-secondary-container border border-secondary/20 rounded-2xl flex items-center gap-3 animate-fade-in">
-                <span class="material-symbols-outlined">check_circle</span>
-                @TempData["Success"]
-            </div>
-        }
+<main class="max-w-7xl mx-auto px-4 sm:px-8 py-12 relative">
 
-        <!-- Top Navigation Sections -->
-        <div class="cp-admin-tabs">
-            <button class="cp-admin-tab is-active" onclick="showSection('dashboard', this)">Overview</button>
-            <button class="cp-admin-tab" onclick="showSection('users', this)">Users</button>
-            <button class="cp-admin-tab" onclick="showSection('roles', this)">Roles</button>
-            <button class="cp-admin-tab" onclick="showSection('jobs', this)">Jobs</button>
-            <button class="cp-admin-tab" onclick="showSection('upgrades', this)">Upgrades</button>
+    @if (TempData["Success"] != null)
+    {
+        <div class="mb-8 p-4 bg-secondary-container text-on-secondary-container border border-secondary/20 rounded-2xl flex items-center gap-3">
+            <span class="material-symbols-outlined">check_circle</span>
+            @TempData["Success"]
         </div>
+    }
 
-        <!-- Overview Section -->
-        <div class="cp-admin-section is-visible" id="section-dashboard">
-            <div class="mb-10">
-                <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Command Center</h1>
-                <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">System health and operations overview.</p>
+    <!-- Header -->
+    <div class="mb-10">
+        <h1 class="font-headline-xl text-4xl text-on-surface tracking-tight">Command Center</h1>
+        <p class="font-body-lg text-on-surface-variant mt-2">System health and operations overview.</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="cp-admin-grid">
+
+        <button onclick="showSection('users')"
+                class="cp-admin-card group text-left relative overflow-hidden hover:border-primary/40 hover:shadow-lg transition-all duration-300 cursor-pointer"
+                id="card-users">
+            <div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none rounded-2xl"></div>
+            <div class="cp-admin-stat-icon text-primary">
+                <span class="material-symbols-outlined">group</span>
             </div>
-            
-            <div class="cp-admin-grid">
-                <div class="cp-admin-card">
-                    <div class="cp-admin-stat-label">Total Users</div>
-                    <div class="cp-admin-stat-value">@ViewBag.TotalUsers</div>
-                    <div class="cp-admin-stat-icon"><span class="material-symbols-outlined">group</span></div>
-                </div>
-                <div class="cp-admin-card">
-                    <div class="cp-admin-stat-label">System Roles</div>
-                    <div class="cp-admin-stat-value">@ViewBag.TotalRoles</div>
-                    <div class="cp-admin-stat-icon"><span class="material-symbols-outlined">admin_panel_settings</span></div>
-                </div>
-                <div class="cp-admin-card">
-                    <div class="cp-admin-stat-label">Total Jobs</div>
-                    <div class="cp-admin-stat-value">@ViewBag.TotalJobs</div>
-                    <div class="cp-admin-stat-icon"><span class="material-symbols-outlined">work</span></div>
-                </div>
-                <div class="cp-admin-card" style="@(ViewBag.PendingUpgrades > 0 ? "border-color: var(--cp-warning);" : "")">
-                    <div class="cp-admin-stat-label">Pending Upgrades</div>
-                    <div class="cp-admin-stat-value">@ViewBag.PendingUpgrades</div>
-                    <div class="cp-admin-stat-icon" style="color: var(--cp-warning);"><span class="material-symbols-outlined">new_releases</span></div>
-                </div>
+            <div class="cp-admin-stat-value mt-4">@ViewBag.TotalUsers</div>
+            <div class="cp-admin-stat-label">Total Users</div>
+            <div class="mt-4 flex items-center gap-1 text-primary text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                Manage Users <span class="material-symbols-outlined text-sm">arrow_forward</span>
             </div>
+        </button>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="cp-admin-table-card">
-                    <div class="cp-admin-table-header">
-                        <h3 class="font-headline-md text-lg">Recent Users</h3>
-                        <button class="text-primary font-semibold text-sm hover:underline" onclick="showSection('users', null)">View All</button>
-                    </div>
-                    <div hx-get="/Admin/UsersSection" hx-trigger="load" hx-swap="innerHTML">
-                        <div class="p-8 text-center text-muted">Loading users...</div>
-                    </div>
-                </div>
-
-                <div class="cp-admin-table-card">
-                    <div class="cp-admin-table-header">
-                        <h3 class="font-headline-md text-lg">Recent Jobs</h3>
-                        <button class="text-primary font-semibold text-sm hover:underline" onclick="showSection('jobs', null)">View All</button>
-                    </div>
-                    <div hx-get="/Admin/JobsSection" hx-trigger="load" hx-swap="innerHTML">
-                        <div class="p-8 text-center text-muted">Loading jobs...</div>
-                    </div>
-                </div>
+        <button onclick="showSection('roles')"
+                class="cp-admin-card group text-left relative overflow-hidden hover:border-secondary/40 hover:shadow-lg transition-all duration-300 cursor-pointer"
+                id="card-roles">
+            <div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none rounded-2xl"></div>
+            <div class="cp-admin-stat-icon text-secondary">
+                <span class="material-symbols-outlined">admin_panel_settings</span>
             </div>
-        </div>
+            <div class="cp-admin-stat-value mt-4">@ViewBag.TotalRoles</div>
+            <div class="cp-admin-stat-label">System Roles</div>
+            <div class="mt-4 flex items-center gap-1 text-secondary text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                Manage Roles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </div>
+        </button>
 
-        <!-- Users Section -->
-        <div class="cp-admin-section" id="section-users">
-            <div class="flex justify-between items-center mb-8">
-                <div>
-                    <h2 class="font-headline-xl text-3xl text-on-surface">User Management</h2>
-                    <p class="text-on-surface-variant">Control access and user accounts.</p>
-                </div>
-                <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:shadow-lg transition-all" onclick="openModal('modal-add-user')">
+        <button onclick="showSection('upgrades')"
+                class="cp-admin-card group text-left relative overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer"
+                id="card-upgrades"
+                style="@(ViewBag.PendingUpgrades > 0 ? "border-color: var(--cp-warning);" : "")">
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none rounded-2xl"
+                 style="background: color-mix(in srgb, var(--cp-warning) 5%, transparent)"></div>
+            <div class="cp-admin-stat-icon" style="color: var(--cp-warning);">
+                <span class="material-symbols-outlined">new_releases</span>
+            </div>
+            <div class="cp-admin-stat-value mt-4">@ViewBag.PendingUpgrades</div>
+            <div class="cp-admin-stat-label">Pending Upgrades</div>
+            <div class="mt-4 flex items-center gap-1 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity" style="color: var(--cp-warning);">
+                Review Requests <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </div>
+        </button>
+
+    </div>
+
+    <!-- Detail Sections -->
+    <div id="section-users" class="cp-admin-section hidden">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2 class="font-headline-xl text-2xl text-on-surface">User Management</h2>
+                <p class="text-on-surface-variant text-sm mt-1">Control access and user accounts.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="hideSection('users')"
+                        class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Close">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+                <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-sm hover:shadow-lg transition-all"
+                        onclick="openModal('modal-add-user')">
                     + Create User
                 </button>
             </div>
-            <div id="users-content-target">
-                 <div class="p-20 text-center text-muted">Initialising user module...</div>
-            </div>
         </div>
+        <div id="users-content-target">
+            <div class="p-12 text-center text-muted">Loading users...</div>
+        </div>
+    </div>
 
-        <!-- Roles Section -->
-        <div class="cp-admin-section" id="section-roles">
-            <div class="flex justify-between items-center mb-8">
-                <h2 class="font-headline-xl text-3xl text-on-surface">Role Management</h2>
-                <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:shadow-lg transition-all" onclick="openModal('modal-add-role')">
+    <div id="section-roles" class="cp-admin-section hidden">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2 class="font-headline-xl text-2xl text-on-surface">Role Management</h2>
+                <p class="text-on-surface-variant text-sm mt-1">Define and control system roles.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="hideSection('roles')"
+                        class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Close">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+                <button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-sm hover:shadow-lg transition-all"
+                        onclick="openModal('modal-add-role')">
                     + Create Role
                 </button>
             </div>
-            <div id="roles-content-target">
-                 <div class="p-20 text-center text-muted">Initialising role module...</div>
-            </div>
         </div>
-
-        <!-- Jobs Section -->
-        <div class="cp-admin-section" id="section-jobs">
-            <h2 class="font-headline-xl text-3xl text-on-surface mb-8">Job Postings</h2>
-            <div id="jobs-content-target">
-                 <div class="p-20 text-center text-muted">Initialising job module...</div>
-            </div>
+        <div id="roles-content-target">
+            <div class="p-12 text-center text-muted">Loading roles...</div>
         </div>
+    </div>
 
-        <!-- Upgrades Section -->
-        <div class="cp-admin-section" id="section-upgrades">
-            <h2 class="font-headline-xl text-3xl text-on-surface mb-8">Membership Upgrades</h2>
-            <div id="upgrades-content-target">
-                 <div class="p-20 text-center text-muted">Initialising upgrade module...</div>
+    <div id="section-upgrades" class="cp-admin-section hidden">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h2 class="font-headline-xl text-2xl text-on-surface">Membership Upgrades</h2>
+                <p class="text-on-surface-variant text-sm mt-1">Review and action pending upgrade requests.</p>
             </div>
+            <button onclick="hideSection('upgrades')"
+                    class="w-9 h-9 rounded-full border border-border flex items-center justify-center hover:bg-surface-2 text-muted transition-all" title="Close">
+                <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
         </div>
-    </main>
+        <div id="upgrades-content-target">
+            <div class="p-12 text-center text-muted">Loading upgrade requests...</div>
+        </div>
+    </div>
 
-<!-- Modals (Find Jobs Style) -->
+</main>
+
+<!-- Modal: Add User -->
 <div class="cp-admin-overlay" id="modal-add-user">
     <div class="cp-admin-modal">
         <div class="flex justify-between items-center mb-6">
@@ -161,6 +172,7 @@
     </div>
 </div>
 
+<!-- Modal: Add Role -->
 <div class="cp-admin-overlay" id="modal-add-role">
     <div class="cp-admin-modal">
         <div class="flex justify-between items-center mb-6">
@@ -177,7 +189,8 @@
             <div class="flex flex-col gap-1.5">
                 <label class="font-label-sm text-xs text-muted uppercase">Permissions</label>
                 <div class="max-h-[200px] overflow-y-auto border border-border rounded-xl p-4 grid grid-cols-1 gap-2 bg-surface-2">
-                    @foreach (var perm in Permissions.GetAllPermissions()) {
+                    @foreach (var perm in Permissions.GetAllPermissions())
+                    {
                         <label class="flex items-center gap-3 text-sm cursor-pointer hover:text-primary transition-colors">
                             <input type="checkbox" name="Permissions" value="@perm" class="rounded border-border text-primary focus:ring-primary" /> @perm
                         </label>
@@ -194,22 +207,34 @@
 
 @section Scripts {
     <script>
-        function showSection(sectionId, element) {
-            document.querySelectorAll('.cp-admin-tab').forEach(tab => tab.classList.remove('is-active'));
-            if (element) element.classList.add('is-active');
+        const loadedSections = new Set();
 
-            // Toggle visibility
-            document.querySelectorAll('.cp-admin-section').forEach(s => s.classList.remove('is-visible'));
-            const target = document.getElementById('section-' + sectionId);
-            if (target) {
-                target.classList.add('is-visible');
-                
-                // HTMX Lazy Load
-                const contentTarget = document.getElementById(sectionId + '-content-target');
-                if (contentTarget && contentTarget.innerHTML.includes('Initialising')) {
-                    htmx.ajax('GET', '/Admin/' + sectionId.charAt(0).toUpperCase() + sectionId.slice(1) + 'Section', {target: '#' + sectionId + '-content-target', swap: 'innerHTML'});
+        function showSection(name) {
+            // Hide all sections
+            document.querySelectorAll('.cp-admin-section').forEach(s => s.classList.add('hidden'));
+
+            const section = document.getElementById('section-' + name);
+            if (!section) return;
+
+            section.classList.remove('hidden');
+
+            // Scroll to section smoothly
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Lazy load via HTMX only once
+            if (!loadedSections.has(name)) {
+                loadedSections.add(name);
+                const target = document.getElementById(name + '-content-target');
+                if (target) {
+                    const url = '/Admin/' + name.charAt(0).toUpperCase() + name.slice(1) + 'Section';
+                    htmx.ajax('GET', url, { target: '#' + name + '-content-target', swap: 'innerHTML' });
                 }
             }
+        }
+
+        function hideSection(name) {
+            const section = document.getElementById('section-' + name);
+            if (section) section.classList.add('hidden');
         }
 
         function openModal(id) { document.getElementById(id).style.display = 'flex'; }
@@ -217,14 +242,12 @@
 
         function filterAdminTable(value, tableId) {
             const filter = value.toLowerCase();
-            const rows = document.querySelectorAll('#' + tableId + ' tbody tr');
-            rows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                row.style.display = text.includes(filter) ? '' : 'none';
+            document.querySelectorAll('#' + tableId + ' tbody tr').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
             });
         }
 
-        window.onclick = function(e) {
+        window.onclick = function (e) {
             if (e.target.classList.contains('cp-admin-overlay')) {
                 e.target.style.display = 'none';
             }

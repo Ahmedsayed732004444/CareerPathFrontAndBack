@@ -1,6 +1,27 @@
+@using CareerPathFinal.Contracts.UserProfile
+@model UserProfileResponse
 @{
     var user = ViewBag.User as UserResponse;
     ViewData["Title"] = $"{user?.FirstName} {user?.LastName}";
+    
+    // Create safe model reference to prevent runtime errors
+    var safeModel = Model ?? new UserProfileResponse(
+        FullName: user?.FirstName + " " + user?.LastName ?? "Unknown User",
+        Email: user?.Email ?? "unknown@example.com",
+        ProfilePictureUrl: null,
+        Gender: null,
+        JobTitle: null,
+        Country: null,
+        City: null,
+        University: null,
+        CurrentCompany: null,
+        Degree: null,
+        YearsOfExperience: null,
+        Summary: null,
+        GraduationYear: null,
+        CvFileUrl: null,
+        Skills: new List<string>()
+    );
 }
 
 <main class="cp-page">
@@ -27,29 +48,29 @@
         <div class="flex flex-col gap-8">
             <div class="cp-card cp-glass p-8 text-center relative overflow-hidden group">
                 <div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/10 transition-colors"></div>
-                @if (!string.IsNullOrEmpty(Model?.ProfilePictureUrl))
+                @if (!string.IsNullOrEmpty(safeModel?.ProfilePictureUrl))
                 {
-                    <img src="@Model.ProfilePictureUrl" class="w-32 h-32 rounded-3xl object-cover border-4 border-surface shadow-xl mx-auto mb-6 group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=@Uri.EscapeDataString((user?.FirstName ?? "") + " " + (user?.LastName ?? ""))&size=128&background=0d6efd&color=fff&bold=true';" />
+                    <img src="@safeModel.ProfilePictureUrl" class="w-32 h-32 rounded-3xl object-cover border-4 border-surface shadow-xl mx-auto mb-6 group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=@Uri.EscapeDataString((user?.FirstName ?? "") + " " + (user?.LastName ?? ""))&size=128&background=0d6efd&color=fff&bold=true';" />
                 }
                 else
                 {
                     <img src="https://ui-avatars.com/api/?name=@Uri.EscapeDataString((user?.FirstName ?? "") + " " + (user?.LastName ?? ""))&size=128&background=0d6efd&color=fff&bold=true" class="w-32 h-32 rounded-3xl object-cover border-4 border-surface shadow-xl mx-auto mb-6 group-hover:scale-105 transition-transform duration-500" />
                 }
-                <h3 class="font-bold text-on-surface text-xl mb-1">@(Model?.FullName ?? $"{user?.FirstName} {user?.LastName}")</h3>
+                <h3 class="font-bold text-on-surface text-xl mb-1">@(safeModel?.FullName ?? $"{user?.FirstName} {user?.LastName}")</h3>
                 
-                @if (!string.IsNullOrEmpty(Model?.JobTitle)) { <p class="text-primary font-bold text-sm mb-4">@Model.JobTitle</p> }
+                @if (!string.IsNullOrEmpty(safeModel?.JobTitle)) { <p class="text-primary font-bold text-sm mb-4">@safeModel.JobTitle</p> }
                 
                 <div class="space-y-2 mb-6">
-                    @if (!string.IsNullOrEmpty(Model?.CurrentCompany)) { 
+                    @if (!string.IsNullOrEmpty(safeModel?.CurrentCompany)) { 
                         <p class="text-on-surface-variant text-sm flex items-center justify-center gap-2">
                             <span class="material-symbols-outlined text-[18px] text-outline">apartment</span> 
-                            @Model.CurrentCompany
+                            @safeModel.CurrentCompany
                         </p> 
                     }
-                    @if (!string.IsNullOrEmpty(Model?.City) || !string.IsNullOrEmpty(Model?.Country)) { 
+                    @if (!string.IsNullOrEmpty(safeModel?.City) || !string.IsNullOrEmpty(safeModel?.Country)) { 
                         <p class="text-on-surface-variant text-sm flex items-center justify-center gap-2">
                             <span class="material-symbols-outlined text-[18px] text-outline">location_on</span> 
-                            @Model?.City@(!string.IsNullOrEmpty(Model?.City) && !string.IsNullOrEmpty(Model?.Country) ? ", " : "")@Model?.Country
+                            @safeModel?.City@(!string.IsNullOrEmpty(safeModel?.City) && !string.IsNullOrEmpty(safeModel?.Country) ? ", " : "")@safeModel?.Country
                         </p> 
                     }
                 </div>
@@ -65,7 +86,7 @@
                 </div>
             </div>
 
-            @if (!string.IsNullOrEmpty(Model?.CvFileUrl))
+            @if (!string.IsNullOrEmpty(safeModel?.CvFileUrl))
             {
                 <div class="cp-card cp-glass p-6 flex items-center justify-between group hover:border-primary/50 transition-colors border-outline-variant/30">
                     <div class="flex items-center gap-3">
@@ -74,11 +95,11 @@
                         </div>
                         <span class="font-bold text-on-surface">Resume</span>
                     </div>
-                    <a href="@Model.CvFileUrl" target="_blank" class="cp-btn cp-btn-secondary px-4 py-2 text-xs">View CV</a>
+                    <a href="@safeModel.CvFileUrl" target="_blank" class="cp-btn cp-btn-secondary px-4 py-2 text-xs">View CV</a>
                 </div>
             }
 
-            <div class="cp-card cp-glass p-8 border-outline-variant/30">
+            <div class="cp-card cp-card--glass p-8 border-outline-variant/30">
                 <h4 class="font-label-sm text-outline uppercase tracking-widest mb-6 font-bold">Admin Actions</h4>
                 <div class="flex flex-col gap-4">
                     <a asp-action="Edit" asp-route-id="@user?.Id" class="cp-btn cp-btn-primary w-full py-3.5 shadow-lg shadow-primary/10">
@@ -111,18 +132,18 @@
 
         <!-- Main Content -->
         <div class="flex flex-col gap-8">
-            @if (!string.IsNullOrEmpty(Model?.Summary))
+            @if (!string.IsNullOrEmpty(safeModel?.Summary))
             {
-                <div class="cp-card cp-glass p-8 border-outline-variant/30">
+                <div class="cp-card cp-card--glass p-8 border-outline-variant/30">
                     <h3 class="font-headline-sm text-on-surface mb-6 flex items-center gap-3">
                         <span class="material-symbols-outlined text-primary">notes</span> 
                         Professional Summary
                     </h3>
-                    <p class="font-body-lg text-on-surface-variant/90 leading-relaxed bg-surface-container/30 p-6 rounded-2xl border border-outline-variant/20 border-dashed">@Model.Summary</p>
+                    <p class="font-body-lg text-on-surface-variant/90 leading-relaxed bg-surface-container/30 p-6 rounded-2xl border border-outline-variant/20 border-dashed">@(safeModel?.Summary ?? "No summary provided")</p>
                 </div>
             }
 
-            <div class="cp-card cp-glass p-8 border-outline-variant/30">
+            <div class="cp-card cp-card--glass p-8 border-outline-variant/30">
                 <h3 class="font-headline-sm text-on-surface mb-8 flex items-center gap-3">
                     <span class="material-symbols-outlined text-primary">person</span> 
                     Account Information
@@ -130,21 +151,21 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                     <div class="flex flex-col gap-1">
                         <span class="font-label-sm text-outline uppercase tracking-widest font-bold">Primary Email</span>
-                        <span class="font-bold text-on-surface text-lg break-all">@(Model?.Email ?? user?.Email ?? "—")</span>
+                        <span class="font-bold text-on-surface text-lg break-all">@(safeModel?.Email ?? user?.Email ?? "—")</span>
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-label-sm text-outline uppercase tracking-widest font-bold">Gender Identification</span>
-                        <span class="font-bold text-on-surface text-lg">@(Model?.Gender?.ToString() ?? "—")</span>
+                        <span class="font-bold text-on-surface text-lg">@(safeModel?.Gender?.ToString() ?? "—")</span>
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-label-sm text-outline uppercase tracking-widest font-bold">Professional Experience</span>
-                        <span class="font-bold text-on-surface text-lg">@(Model?.YearsOfExperience.HasValue == true ? $"{Model.YearsOfExperience} Years" : "—")</span>
+                        <span class="font-bold text-on-surface text-lg">@(safeModel?.YearsOfExperience.HasValue == true ? $"{safeModel.YearsOfExperience} Years" : "—")</span>
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-label-sm text-outline uppercase tracking-widest font-bold">Base Location</span>
                         <span class="font-bold text-on-surface text-lg">
-                            @if(!string.IsNullOrEmpty(Model?.City) || !string.IsNullOrEmpty(Model?.Country)) {
-                                @(Model?.City)@(!string.IsNullOrEmpty(Model?.City) && !string.IsNullOrEmpty(Model?.Country) ? ", " : "")@(Model?.Country)
+                            @if(!string.IsNullOrEmpty(safeModel?.City) || !string.IsNullOrEmpty(safeModel?.Country)) {
+                                @(safeModel?.City)@(!string.IsNullOrEmpty(safeModel?.City) && !string.IsNullOrEmpty(safeModel?.Country) ? ", " : "")@(safeModel?.Country)
                             } else {
                                 @("Not Specified")
                             }
@@ -157,7 +178,7 @@
                 </div>
             </div>
 
-            <div class="cp-card cp-glass p-8 border-outline-variant/30">
+            <div class="cp-card cp-card--glass p-8 border-outline-variant/30">
                 <h3 class="font-headline-sm text-on-surface mb-8 flex items-center gap-3">
                     <span class="material-symbols-outlined text-primary">school</span> 
                     Education History
@@ -165,28 +186,28 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="flex flex-col gap-1">
                         <span class="font-label-sm text-outline uppercase tracking-widest font-bold">Institution</span>
-                        <span class="font-bold text-on-surface">@(Model?.University ?? "—")</span>
+                        <span class="font-bold text-on-surface">@(safeModel?.University ?? "—")</span>
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-label-sm text-outline uppercase tracking-widest font-bold">Degree Program</span>
-                        <span class="font-bold text-on-surface">@(Model?.Degree ?? "—")</span>
+                        <span class="font-bold text-on-surface">@(safeModel?.Degree ?? "—")</span>
                     </div>
                     <div class="flex flex-col gap-1">
                         <span class="font-label-sm text-outline uppercase tracking-widest font-bold">Graduation Year</span>
-                        <span class="font-bold text-on-surface">@(Model?.GraduationYear?.ToString() ?? "—")</span>
+                        <span class="font-bold text-on-surface">@(safeModel?.GraduationYear?.ToString() ?? "—")</span>
                     </div>
                 </div>
             </div>
 
-            <div class="cp-card cp-glass p-8 border-outline-variant/30">
+            <div class="cp-card cp-card--glass p-8 border-outline-variant/30">
                 <h3 class="font-headline-sm text-on-surface mb-8 flex items-center gap-3">
                     <span class="material-symbols-outlined text-primary">build</span> 
                     Technical Skills
                 </h3>
-                @if (Model?.Skills?.Any() == true)
+                @if (safeModel?.Skills?.Any() == true)
                 {
                     <div class="flex flex-wrap gap-3">
-                        @foreach (var skill in Model.Skills) {
+                        @foreach (var skill in safeModel.Skills) {
                             <span class="cp-badge cp-badge-secondary px-5 py-2 font-bold text-xs uppercase tracking-widest">@skill</span>
                         }
                     </div>

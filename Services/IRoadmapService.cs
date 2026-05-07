@@ -5,14 +5,15 @@ namespace CareerPathFinal.Services;
 
 public interface IRoadmapService
 {
-    Task<Result<PaginatedList<RoadmapResponse>>> GetUserRoadmapsAsync(string userId, RequestFilters filters, CancellationToken cancellationToken = default);
+    Task<PaginatedList<RoadmapResponse>> GetUserRoadmapsAsync(
+       string userId, RequestFilters filters, CancellationToken ct = default);
 
+    Task<PaginatedList<RoadmapResponse>> GetUserSavedRoadmapsAsync(
+       string userId, RequestFilters filters, CancellationToken ct = default);
+    Task<Result<object>> GetRoadmapAsync(int id, CancellationToken ct = default);
+    Task<Result> ToggleStatusAsync(int id, CancellationToken ct = default);
 
-    Task<Result<PaginatedList<RoadmapResponse>>> GetUserSavedRoadmapsAsync(string userId, RequestFilters filters, CancellationToken cancellationToken = default);
-
-
-    Task<Result<object>> GetRoadmapAsync(int id, CancellationToken cancellationToken = default);
-
-    Task<Result> ToggleStatus(int id);
-    
 }
+
+
+

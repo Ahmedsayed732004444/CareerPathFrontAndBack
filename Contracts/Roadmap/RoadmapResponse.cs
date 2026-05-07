@@ -1,10 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
+﻿
 namespace CareerPathFinal.Contracts.Roadmap;
 
-public record RoadmapResponse
-(
+public record RoadmapResponse(
     int Id,
-    DateTime CreatedAt
-
+    DateTime CreatedAt,
+    bool IsSaved = false
 );

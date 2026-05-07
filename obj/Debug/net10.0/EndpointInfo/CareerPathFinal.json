@@ -6,10 +6,10 @@
   },
   "servers": [
     {
-      "url": "http://localhost:64642/"
+      "url": "https://localhost:7004"
     },
     {
-      "url": "https://localhost:44364/"
+      "url": "http://localhost:5168"
     }
   ],
   "paths": {

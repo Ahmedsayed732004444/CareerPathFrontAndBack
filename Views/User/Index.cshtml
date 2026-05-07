@@ -1,3 +1,4 @@
+@model IEnumerable<CareerPathFinal.Contracts.Users.UserResponse>
 @{
     ViewData["Title"] = "Users";
     Layout = "_Layout";
@@ -42,7 +43,7 @@
                 <input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-full text-sm focus:border-primary focus:ring-1 focus:ring-primary transition-all text-on-surface placeholder:text-outline-variant shadow-sm" placeholder="Search users by name or email..." type="text"/>
             </div>
             <div class="text-sm text-on-surface-variant font-label-sm">
-                Showing @Model.Count() users
+                Showing @(Model.Count()) users
             </div>
         </div>
 
@@ -74,7 +75,7 @@
                                 <td class="p-4 pl-6">
                                     <div class="flex items-center gap-4">
                                         <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary font-bold shadow-sm shrink-0">
-                                            @user.FirstName.FirstOrDefault()@user.LastName.FirstOrDefault()
+                                            @(string.IsNullOrEmpty(user.FirstName) ? "" : user.FirstName[0].ToString())@(string.IsNullOrEmpty(user.LastName) ? "" : user.LastName[0].ToString())
                                         </div>
                                         <div>
                                             <a asp-action="Details" asp-route-id="@user.Id" class="font-semibold text-primary hover:underline">@user.FirstName @user.LastName</a>

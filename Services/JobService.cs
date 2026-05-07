@@ -40,7 +40,7 @@ namespace CareerPathFinal.Services
                     j.DeadlineDate,
                     j.IsActive,
                     appliedJobIds.Contains(j.Id),
-                    new CompanyDetailes(j.CompanyId, j.Company.FullName, j.Company.UserProfile != null ? j.Company.UserProfile.ProfilePictureUrl ?? string.Empty : string.Empty)));
+                    new CompanyDetails(j.CompanyId, j.Company.FullName, j.Company.UserProfile != null ? j.Company.UserProfile.ProfilePictureUrl ?? string.Empty : string.Empty)));
 
             return await query.ToPaginatedListAsync(filters, ct);
         }
@@ -50,7 +50,7 @@ namespace CareerPathFinal.Services
             var response = await GetJobsWithCompany().Where(j => j.Id == jobId)
                 .Select(j => new JobResponse(j.Id, j.JobTitle, j.JobType, j.JobDescription, j.Location, j.JobRequirements,
                 j.SalaryMin, j.SalaryMax, j.PostedDate, j.DeadlineDate, j.IsActive, j.JobSubmissions.Any(s => s.ApplicantId == userId),
-                    new CompanyDetailes(j.CompanyId, j.Company.FullName, j.Company.UserProfile!.ProfilePictureUrl ?? "")
+                    new CompanyDetails(j.CompanyId, j.Company.FullName, j.Company.UserProfile!.ProfilePictureUrl ?? "")
                 )).FirstOrDefaultAsync(ct);
 
             if (response is null)
@@ -67,7 +67,7 @@ namespace CareerPathFinal.Services
                     searchPredicate: x => x.JobTitle.Contains(filters.SearchValue!))
                 .Select(j => new JobResponse(j.Id, j.JobTitle, j.JobType, j.JobDescription, j.Location, j.JobRequirements,
                 j.SalaryMin, j.SalaryMax, j.PostedDate, j.DeadlineDate, j.IsActive, j.JobSubmissions.Any(s => s.ApplicantId == userId),
-                    new CompanyDetailes(j.CompanyId, j.Company.FullName, j.Company.UserProfile!.ProfilePictureUrl ?? ""
+                    new CompanyDetails(j.CompanyId, j.Company.FullName, j.Company.UserProfile!.ProfilePictureUrl ?? ""
                     )));
 
             return await query.ToPaginatedListAsync(filters, ct);
@@ -128,7 +128,7 @@ namespace CareerPathFinal.Services
                         j.DeadlineDate,
                         j.IsActive,
                         false,
-                        new CompanyDetailes(j.CompanyId, j.Company.FullName, j.Company.UserProfile != null ? j.Company.UserProfile.ProfilePictureUrl ?? string.Empty : string.Empty)
+                        new CompanyDetails(j.CompanyId, j.Company.FullName, j.Company.UserProfile != null ? j.Company.UserProfile.ProfilePictureUrl ?? string.Empty : string.Empty)
                         )).FirstOrDefaultAsync(ct);
 
                 if (response is null)

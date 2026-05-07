@@ -8,6 +8,7 @@
 @import url('./components/_toasts.css');
 @import url('./components/_grid.css');
 @import url('./components/_empty.css');
+@import url('./components/_pagination.css');
 @import url('./layout/_auth.css');
 @import url('./layout/_navbar.css');
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
